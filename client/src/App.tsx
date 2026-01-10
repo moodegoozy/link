@@ -3,13 +3,64 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
+
+import Splash from "@/pages/splash";
+import Welcome from "@/pages/welcome";
+import Login from "@/pages/login";
+import OTP from "@/pages/otp";
+import AccountType from "@/pages/account-type";
 import Home from "@/pages/home";
+import Categories from "@/pages/categories";
+import Category from "@/pages/category";
+import Search from "@/pages/search";
+import Filters from "@/pages/filters";
+import Nearby from "@/pages/nearby";
+import Provider from "@/pages/provider";
+import Gallery from "@/pages/gallery";
+import Reviews from "@/pages/reviews";
+import Calendar from "@/pages/calendar";
+import Booking from "@/pages/booking";
+import BookingConfirmation from "@/pages/booking-confirmation";
+import Payment from "@/pages/payment";
+import PaymentSuccess from "@/pages/payment-success";
+import Chats from "@/pages/chats";
+import Chat from "@/pages/chat";
+import Notifications from "@/pages/notifications";
+import Account from "@/pages/account";
+import EditProfile from "@/pages/edit-profile";
+import Settings from "@/pages/settings";
+import Legal from "@/pages/legal";
+import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home}/>
+      <Route path="/" component={Splash} />
+      <Route path="/welcome" component={Welcome} />
+      <Route path="/login" component={Login} />
+      <Route path="/otp" component={OTP} />
+      <Route path="/account-type" component={AccountType} />
+      <Route path="/home" component={Home} />
+      <Route path="/categories" component={Categories} />
+      <Route path="/category/:id" component={Category} />
+      <Route path="/search" component={Search} />
+      <Route path="/filters" component={Filters} />
+      <Route path="/nearby" component={Nearby} />
+      <Route path="/provider/:id" component={Provider} />
+      <Route path="/gallery/:id" component={Gallery} />
+      <Route path="/reviews/:id" component={Reviews} />
+      <Route path="/calendar/:id" component={Calendar} />
+      <Route path="/booking/:id" component={Booking} />
+      <Route path="/booking-confirmation" component={BookingConfirmation} />
+      <Route path="/payment" component={Payment} />
+      <Route path="/payment-success" component={PaymentSuccess} />
+      <Route path="/chats" component={Chats} />
+      <Route path="/chat/:id" component={Chat} />
+      <Route path="/notifications" component={Notifications} />
+      <Route path="/account" component={Account} />
+      <Route path="/edit-profile" component={EditProfile} />
+      <Route path="/settings" component={Settings} />
+      <Route path="/legal" component={Legal} />
       <Route component={NotFound} />
     </Switch>
   );
