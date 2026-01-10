@@ -1,13 +1,20 @@
 import { useLocation } from "wouter";
 import BottomNav from "@/components/BottomNav";
 
+import avatar1 from "@assets/stock_images/professional_woman_p_6e3db3c1.jpg";
+import avatar2 from "@assets/stock_images/professional_woman_p_614c779d.jpg";
+import avatar3 from "@assets/stock_images/professional_woman_p_66edbd60.jpg";
+import avatar4 from "@assets/stock_images/professional_woman_p_ce4cba0b.jpg";
+import avatar5 from "@assets/stock_images/professional_woman_p_32c302b0.jpg";
+import avatar6 from "@assets/stock_images/professional_woman_p_f203e464.jpg";
+
 const providers = [
-  { id: 1, name: "سارة الأحمد", specialty: "خبيرة تجميل", rating: 4.9, price: "150", distance: "1.2 كم" },
-  { id: 2, name: "نورة العلي", specialty: "مصففة شعر", rating: 4.8, price: "120", distance: "1.8 كم" },
-  { id: 3, name: "هند السالم", specialty: "أخصائية أظافر", rating: 4.7, price: "80", distance: "2.1 كم" },
-  { id: 4, name: "ريم الخالد", specialty: "خبيرة عناية", rating: 4.9, price: "200", distance: "2.5 كم" },
-  { id: 5, name: "لمى العتيبي", specialty: "مصورة", rating: 4.6, price: "300", distance: "3.0 كم" },
-  { id: 6, name: "دانة السعيد", specialty: "فنانة حناء", rating: 4.8, price: "100", distance: "3.5 كم" },
+  { id: 1, name: "سارة الأحمد", specialty: "خبيرة تجميل", rating: 4.9, price: "150", distance: "1.2 كم", avatar: avatar1 },
+  { id: 2, name: "نورة العلي", specialty: "مصففة شعر", rating: 4.8, price: "120", distance: "1.8 كم", avatar: avatar2 },
+  { id: 3, name: "هند السالم", specialty: "أخصائية أظافر", rating: 4.7, price: "80", distance: "2.1 كم", avatar: avatar3 },
+  { id: 4, name: "ريم الخالد", specialty: "خبيرة عناية", rating: 4.9, price: "200", distance: "2.5 كم", avatar: avatar4 },
+  { id: 5, name: "لمى العتيبي", specialty: "مصورة", rating: 4.6, price: "300", distance: "3.0 كم", avatar: avatar5 },
+  { id: 6, name: "دانة السعيد", specialty: "فنانة حناء", rating: 4.8, price: "100", distance: "3.5 كم", avatar: avatar6 },
 ];
 
 export default function Nearby() {
@@ -61,8 +68,8 @@ export default function Nearby() {
                 data-testid={`provider-${provider.id}`}
               >
                 <div className="flex gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center flex-shrink-0">
-                    <span className="text-xl font-bold text-white">{provider.name.charAt(0)}</span>
+                  <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0">
+                    <img src={provider.avatar} alt={provider.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">

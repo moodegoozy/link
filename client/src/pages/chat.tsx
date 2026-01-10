@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 
+import avatar1 from "@assets/stock_images/professional_woman_p_6e3db3c1.jpg";
+
 const messages = [
   { id: 1, sender: "provider", text: "أهلاً وسهلاً! كيف يمكنني مساعدتك؟", time: "2:30 م" },
   { id: 2, sender: "user", text: "مرحباً! أرغب بالاستفسار عن خدمة مكياج العرائس", time: "2:31 م" },
   { id: 3, sender: "provider", text: "تمام! خدمة مكياج العرائس تشمل مكياج كامل مع تجربة مسبقة", time: "2:32 م" },
-  { id: 4, sender: "provider", text: "السعر 500 ريال شامل كل شيء 💕", time: "2:32 م" },
+  { id: 4, sender: "provider", text: "السعر 500 ريال شامل كل شيء", time: "2:32 م" },
   { id: 5, sender: "user", text: "ممتاز! هل يمكنني حجز موعد ليوم الخميس؟", time: "2:35 م" },
   { id: 6, sender: "provider", text: "تمام، موعدك مؤكد يوم الخميس", time: "2:36 م" },
 ];
@@ -34,8 +36,8 @@ export default function Chat() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center">
-              <span className="text-sm font-bold text-white">س</span>
+            <div className="w-10 h-10 rounded-full overflow-hidden">
+              <img src={avatar1} alt="سارة الأحمد" className="w-full h-full object-cover" />
             </div>
             <div className="flex-1">
               <h3 className="font-bold text-[#5D4E4E]">سارة الأحمد</h3>

@@ -1,14 +1,22 @@
-import { useState } from "react";
 import { useLocation } from "wouter";
 import BottomNav from "@/components/BottomNav";
 
+import avatar1 from "@assets/stock_images/professional_woman_p_6e3db3c1.jpg";
+import avatar2 from "@assets/stock_images/professional_woman_p_614c779d.jpg";
+import avatar3 from "@assets/stock_images/professional_woman_p_66edbd60.jpg";
+
+import catBeauty from "@assets/stock_images/makeup_beauty_cosmet_afe6516a.jpg";
+import catHair from "@assets/stock_images/hair_styling_hairdre_b2a3f2bd.jpg";
+import catNails from "@assets/stock_images/nail_art_manicure_be_d05c6eef.jpg";
+import catSkincare from "@assets/stock_images/makeup_beauty_cosmet_2b7eb3ad.jpg";
+import catBridal from "@assets/stock_images/makeup_beauty_cosmet_0d9f8a32.jpg";
+
 const categories = [
-  { id: 1, name: "تجميل", icon: "💄", color: "#FDF2F4" },
-  { id: 2, name: "شعر", icon: "💇‍♀️", color: "#F5E6D3" },
-  { id: 3, name: "أظافر", icon: "💅", color: "#FADDE1" },
-  { id: 4, name: "عناية", icon: "🧴", color: "#E8DDD4" },
-  { id: 5, name: "مساج", icon: "💆‍♀️", color: "#FDF2F4" },
-  { id: 6, name: "عرائس", icon: "👰", color: "#F5E6D3" },
+  { id: 1, name: "تجميل", image: catBeauty },
+  { id: 2, name: "شعر", image: catHair },
+  { id: 3, name: "أظافر", image: catNails },
+  { id: 4, name: "عناية", image: catSkincare },
+  { id: 5, name: "عرائس", image: catBridal },
 ];
 
 const providers = [
@@ -21,6 +29,7 @@ const providers = [
     price: "150",
     distance: "2.5 كم",
     services: ["مكياج", "عناية بالبشرة"],
+    avatar: avatar1,
   },
   {
     id: 2,
@@ -31,6 +40,7 @@ const providers = [
     price: "120",
     distance: "3.2 كم",
     services: ["قص", "صبغة", "تصفيف"],
+    avatar: avatar2,
   },
   {
     id: 3,
@@ -41,6 +51,7 @@ const providers = [
     price: "80",
     distance: "1.8 كم",
     services: ["مناكير", "باديكير"],
+    avatar: avatar3,
   },
 ];
 
@@ -53,7 +64,7 @@ export default function Home() {
         <div className="bg-gradient-to-b from-[#FDF2F4] to-white px-4 pt-12 pb-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-[#8B7B7B] text-sm mb-1">أهلاً بكِ 👋</p>
+              <p className="text-[#8B7B7B] text-sm mb-1">أهلاً بكِ</p>
               <h1 className="text-xl font-bold text-[#5D4E4E]">ماذا تبحثين اليوم؟</h1>
             </div>
             <button 
@@ -97,11 +108,12 @@ export default function Home() {
               <button
                 key={cat.id}
                 onClick={() => setLocation(`/category/${cat.id}`)}
-                className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow"
-                style={{ background: cat.color }}
+                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden"
                 data-testid={`category-${cat.id}`}
               >
-                <span className="text-3xl">{cat.icon}</span>
+                <div className="w-14 h-14 rounded-xl overflow-hidden">
+                  <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
+                </div>
                 <span className="text-sm font-medium text-[#5D4E4E]">{cat.name}</span>
               </button>
             ))}
@@ -129,8 +141,8 @@ export default function Home() {
                 data-testid={`provider-card-${provider.id}`}
               >
                 <div className="flex gap-4">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl font-bold text-white">{provider.name.charAt(0)}</span>
+                  <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0">
+                    <img src={provider.avatar} alt={provider.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between mb-1">

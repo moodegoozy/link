@@ -1,11 +1,16 @@
 import { useLocation } from "wouter";
 import BottomNav from "@/components/BottomNav";
 
+import avatar1 from "@assets/stock_images/professional_woman_p_6e3db3c1.jpg";
+import avatar2 from "@assets/stock_images/professional_woman_p_614c779d.jpg";
+import avatar3 from "@assets/stock_images/professional_woman_p_66edbd60.jpg";
+import avatar4 from "@assets/stock_images/professional_woman_p_ce4cba0b.jpg";
+
 const chats = [
-  { id: 1, name: "سارة الأحمد", lastMessage: "تمام، موعدك مؤكد يوم الخميس", time: "منذ 5 دقائق", unread: 2 },
-  { id: 2, name: "نورة العلي", lastMessage: "شكراً لك على الحجز 💕", time: "منذ ساعة", unread: 0 },
-  { id: 3, name: "هند السالم", lastMessage: "هل تفضلين ألوان معينة؟", time: "أمس", unread: 1 },
-  { id: 4, name: "ريم الخالد", lastMessage: "تم إرسال صور الخدمات", time: "منذ 3 أيام", unread: 0 },
+  { id: 1, name: "سارة الأحمد", lastMessage: "تمام، موعدك مؤكد يوم الخميس", time: "منذ 5 دقائق", unread: 2, avatar: avatar1 },
+  { id: 2, name: "نورة العلي", lastMessage: "شكراً لك على الحجز", time: "منذ ساعة", unread: 0, avatar: avatar2 },
+  { id: 3, name: "هند السالم", lastMessage: "هل تفضلين ألوان معينة؟", time: "أمس", unread: 1, avatar: avatar3 },
+  { id: 4, name: "ريم الخالد", lastMessage: "تم إرسال صور الخدمات", time: "منذ 3 أيام", unread: 0, avatar: avatar4 },
 ];
 
 export default function Chats() {
@@ -27,8 +32,8 @@ export default function Chats() {
                 className="w-full flex items-center gap-4 p-4 hover:bg-[#FDF2F4] transition-colors text-right"
                 data-testid={`chat-${chat.id}`}
               >
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center flex-shrink-0">
-                  <span className="text-lg font-bold text-white">{chat.name.charAt(0)}</span>
+                <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0">
+                  <img src={chat.avatar} alt={chat.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">

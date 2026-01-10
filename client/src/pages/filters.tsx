@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 
-const categories = ["تجميل", "شعر", "أظافر", "عناية", "مساج", "عرائس"];
+const categories = ["تجميل", "شعر", "أظافر", "عناية", "عرائس"];
 const sortOptions = ["الأقرب", "الأعلى تقييماً", "الأقل سعراً", "الأكثر حجوزات"];
 
 export default function Filters() {

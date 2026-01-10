@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { useLocation, useParams } from "wouter";
 
+import avatar1 from "@assets/stock_images/professional_woman_p_6e3db3c1.jpg";
+import gallery1 from "@assets/stock_images/makeup_beauty_cosmet_afe6516a.jpg";
+import gallery2 from "@assets/stock_images/makeup_beauty_cosmet_2b7eb3ad.jpg";
+import gallery3 from "@assets/stock_images/makeup_beauty_cosmet_0d9f8a32.jpg";
+import gallery4 from "@assets/stock_images/makeup_beauty_cosmet_299f0fb6.jpg";
+import gallery5 from "@assets/stock_images/makeup_beauty_cosmet_1b6a09d4.jpg";
+import gallery6 from "@assets/stock_images/makeup_beauty_cosmet_700aeddb.jpg";
+
 const provider = {
   id: 1,
   name: "سارة الأحمد",
@@ -11,13 +19,14 @@ const provider = {
   completedBookings: 456,
   experience: "8 سنوات",
   location: "الرياض - حي النخيل",
+  avatar: avatar1,
   services: [
     { id: 1, name: "مكياج عرايس", price: 500, duration: "2-3 ساعات" },
     { id: 2, name: "مكياج سهرات", price: 300, duration: "1-2 ساعة" },
     { id: 3, name: "مكياج يومي", price: 150, duration: "45 دقيقة" },
     { id: 4, name: "تنظيف بشرة", price: 200, duration: "1 ساعة" },
   ],
-  gallery: [1, 2, 3, 4, 5, 6],
+  gallery: [gallery1, gallery2, gallery3, gallery4, gallery5, gallery6],
 };
 
 export default function Provider() {
@@ -62,8 +71,8 @@ export default function Provider() {
           </div>
 
           <div className="absolute -bottom-16 right-6">
-            <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-[#FDF2F4] to-[#E8B4B8] border-4 border-white flex items-center justify-center shadow-lg">
-              <span className="text-4xl font-bold text-white">{provider.name.charAt(0)}</span>
+            <div className="w-28 h-28 rounded-3xl border-4 border-white shadow-lg overflow-hidden">
+              <img src={provider.avatar} alt={provider.name} className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
@@ -170,13 +179,15 @@ export default function Provider() {
 
           {activeTab === "gallery" && (
             <div className="grid grid-cols-3 gap-2">
-              {provider.gallery.map((_, i) => (
+              {provider.gallery.map((img, i) => (
                 <button
                   key={i}
                   onClick={() => setLocation(`/gallery/${provider.id}`)}
-                  className="aspect-square rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8]"
+                  className="aspect-square rounded-2xl overflow-hidden"
                   data-testid={`gallery-${i}`}
-                />
+                >
+                  <img src={img} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
+                </button>
               ))}
             </div>
           )}
