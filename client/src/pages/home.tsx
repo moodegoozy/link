@@ -89,6 +89,23 @@ export default function Home() {
             </svg>
             <span className="text-[#A99999]">ابحثي عن خدمة أو مقدمة خدمة...</span>
           </button>
+
+          <div 
+            className="mt-4 bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] rounded-2xl p-4 shadow-md"
+            data-testid="promo-banner"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex-1">
+                <p className="text-white font-bold text-lg mb-1">اشتراك لأول 3 شهور مجاناً</p>
+                <p className="text-white/80 text-sm">سجّلي الآن واستمتعي بالعرض</p>
+              </div>
+              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="px-4 py-6">
