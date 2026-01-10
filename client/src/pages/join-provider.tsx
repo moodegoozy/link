@@ -82,7 +82,7 @@ export default function JoinProvider() {
           </div>
 
           <button
-            onClick={() => setLocation("/user-type")}
+            onClick={() => setLocation("/provider-register")}
             className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg mb-4"
             data-testid="button-register"
           >
