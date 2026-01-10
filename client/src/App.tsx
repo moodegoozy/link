@@ -26,6 +26,7 @@ import PaymentSuccess from "@/pages/payment-success";
 import Chats from "@/pages/chats";
 import Chat from "@/pages/chat";
 import Notifications from "@/pages/notifications";
+import JoinProvider from "@/pages/join-provider";
 import Account from "@/pages/account";
 import EditProfile from "@/pages/edit-profile";
 import Settings from "@/pages/settings";
@@ -57,6 +58,7 @@ function Router() {
       <Route path="/chats" component={Chats} />
       <Route path="/chat/:id" component={Chat} />
       <Route path="/notifications" component={Notifications} />
+      <Route path="/join-provider" component={JoinProvider} />
       <Route path="/account" component={Account} />
       <Route path="/edit-profile" component={EditProfile} />
       <Route path="/settings" component={Settings} />
