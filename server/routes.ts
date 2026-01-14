@@ -200,6 +200,20 @@ export async function registerRoutes(
     }
   });
 
+  app.patch("/api/providers/me", requireAuth, async (req: any, res) => {
+    try {
+      const provider = await storage.getProviderByUserId(req.userId);
+      if (!provider) {
+        return res.status(404).json({ error: "Provider profile not found" });
+      }
+
+      const updated = await storage.updateProvider(provider.id, req.body);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
   app.patch("/api/providers/:id", requireAuth, async (req: any, res) => {
     try {
       const provider = await storage.getProvider(req.params.id);
@@ -292,13 +306,86 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/availability/me", requireAuth, async (req: any, res) => {
+    try {
+      const provider = await storage.getProviderByUserId(req.userId);
+      if (!provider) {
+        return res.status(404).json({ error: "Provider profile not found" });
+      }
+      const availability = await storage.getAvailabilityByProvider(provider.id);
+      res.json(availability);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/availability", requireAuth, async (req: any, res) => {
+    try {
+      const provider = await storage.getProviderByUserId(req.userId);
+      if (!provider) {
+        return res.status(403).json({ error: "Only providers can manage availability" });
+      }
+      const slot = await storage.createAvailability({
+        ...req.body,
+        providerId: provider.id,
+      });
+      res.json(slot);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.patch("/api/availability/:id", requireAuth, async (req: any, res) => {
+    try {
+      const slot = await storage.getAvailability(req.params.id);
+      if (!slot) {
+        return res.status(404).json({ error: "Availability slot not found" });
+      }
+      const provider = await storage.getProvider(slot.providerId);
+      if (!provider || provider.userId !== req.userId) {
+        return res.status(403).json({ error: "Forbidden" });
+      }
+      const updated = await storage.updateAvailability(req.params.id, req.body);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.delete("/api/availability/:id", requireAuth, async (req: any, res) => {
+    try {
+      const slot = await storage.getAvailability(req.params.id);
+      if (!slot) {
+        return res.status(404).json({ error: "Availability slot not found" });
+      }
+      const provider = await storage.getProvider(slot.providerId);
+      if (!provider || provider.userId !== req.userId) {
+        return res.status(403).json({ error: "Forbidden" });
+      }
+      await storage.deleteAvailability(req.params.id);
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
   // Booking routes
   app.get("/api/bookings", requireAuth, async (req: any, res) => {
     try {
-      const bookings = req.userRole === "provider"
-        ? await storage.getBookingsByProvider((await storage.getProviderByUserId(req.userId))!.id)
-        : await storage.getBookingsByClient(req.userId);
-      
+      const bookings = await storage.getBookingsByClient(req.userId);
+      res.json(bookings);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/bookings/provider", requireAuth, async (req: any, res) => {
+    try {
+      const provider = await storage.getProviderByUserId(req.userId);
+      if (!provider) {
+        return res.status(404).json({ error: "Provider not found" });
+      }
+      const bookings = await storage.getBookingsByProviderWithDetails(provider.id);
       res.json(bookings);
     } catch (error: any) {
       res.status(400).json({ error: error.message });

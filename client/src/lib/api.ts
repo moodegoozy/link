@@ -90,8 +90,8 @@ export const providers = {
       body: JSON.stringify(data),
     }),
   getMyProfile: () => fetchAPI("/providers/me/profile"),
-  update: (id: string, data: any) =>
-    fetchAPI(`/providers/${id}`, {
+  update: (data: any) =>
+    fetchAPI("/providers/me", {
       method: "PATCH",
       body: JSON.stringify(data),
     }),
@@ -100,6 +100,7 @@ export const providers = {
 // Services
 export const services = {
   listByProvider: (providerId: string) => fetchAPI(`/providers/${providerId}/services`),
+  getByProvider: (providerId: string) => fetchAPI(`/providers/${providerId}/services`),
   create: (data: any) =>
     fetchAPI("/services", {
       method: "POST",
@@ -119,11 +120,27 @@ export const services = {
 // Availability
 export const availability = {
   listByProvider: (providerId: string) => fetchAPI(`/providers/${providerId}/availability`),
+  getMySchedule: () => fetchAPI("/availability/me"),
+  create: (data: { dayOfWeek: number; startTime: string; endTime: string }) =>
+    fetchAPI("/availability", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  update: (id: string, data: { startTime: string; endTime: string }) =>
+    fetchAPI(`/availability/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+    }),
+  delete: (id: string) =>
+    fetchAPI(`/availability/${id}`, {
+      method: "DELETE",
+    }),
 };
 
 // Bookings
 export const bookings = {
   list: () => fetchAPI("/bookings"),
+  getProviderBookings: () => fetchAPI("/bookings/provider"),
   create: (data: any) =>
     fetchAPI("/bookings", {
       method: "POST",
@@ -139,6 +156,7 @@ export const bookings = {
 // Reviews
 export const reviews = {
   listByProvider: (providerId: string) => fetchAPI(`/providers/${providerId}/reviews`),
+  getProviderReviews: (providerId: string) => fetchAPI(`/providers/${providerId}/reviews`),
   create: (data: any) =>
     fetchAPI("/reviews", {
       method: "POST",

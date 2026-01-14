@@ -32,6 +32,13 @@ import JoinProvider from "@/pages/join-provider";
 import ProviderRegister from "@/pages/provider-register";
 import ProviderRegisterSuccess from "@/pages/provider-register-success";
 import ProviderSubscription from "@/pages/provider-subscription";
+import ProviderDashboard from "@/pages/provider-dashboard";
+import ProviderBookings from "@/pages/provider-bookings";
+import ProviderReviews from "@/pages/provider-reviews";
+import ProviderServices from "@/pages/provider-services";
+import ProviderProfile from "@/pages/provider-profile";
+import ProviderEarnings from "@/pages/provider-earnings";
+import ProviderSchedule from "@/pages/provider-schedule";
 import Account from "@/pages/account";
 import EditProfile from "@/pages/edit-profile";
 import Settings from "@/pages/settings";
@@ -69,6 +76,13 @@ function Router() {
       <Route path="/provider-register" component={ProviderRegister} />
       <Route path="/provider-register-success" component={ProviderRegisterSuccess} />
       <Route path="/provider-subscription" component={ProviderSubscription} />
+      <Route path="/provider-dashboard" component={ProviderDashboard} />
+      <Route path="/provider-bookings" component={ProviderBookings} />
+      <Route path="/provider-reviews" component={ProviderReviews} />
+      <Route path="/provider-services" component={ProviderServices} />
+      <Route path="/provider-profile" component={ProviderProfile} />
+      <Route path="/provider-earnings" component={ProviderEarnings} />
+      <Route path="/provider-schedule" component={ProviderSchedule} />
       <Route path="/account" component={Account} />
       <Route path="/edit-profile" component={EditProfile} />
       <Route path="/settings" component={Settings} />

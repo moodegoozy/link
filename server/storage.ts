@@ -277,6 +277,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Availability
+  async getAvailability(id: string): Promise<Availability | undefined> {
+    const [slot] = await db.select().from(availability).where(eq(availability.id, id));
+    return slot || undefined;
+  }
+
   async getAvailabilityByProvider(providerId: string): Promise<Availability[]> {
     return await db.select().from(availability).where(eq(availability.providerId, providerId));
   }
@@ -284,6 +289,15 @@ export class DatabaseStorage implements IStorage {
   async createAvailability(avail: InsertAvailability): Promise<Availability> {
     const [newAvail] = await db.insert(availability).values(avail).returning();
     return newAvail;
+  }
+
+  async updateAvailability(id: string, updates: Partial<InsertAvailability>): Promise<Availability | undefined> {
+    const [updated] = await db
+      .update(availability)
+      .set(updates)
+      .where(eq(availability.id, id))
+      .returning();
+    return updated || undefined;
   }
 
   async deleteAvailability(id: string): Promise<void> {
@@ -310,6 +324,27 @@ export class DatabaseStorage implements IStorage {
       .from(bookings)
       .where(eq(bookings.providerId, providerId))
       .orderBy(desc(bookings.date));
+  }
+
+  async getBookingsByProviderWithDetails(providerId: string): Promise<any[]> {
+    const bookingsList = await db
+      .select()
+      .from(bookings)
+      .where(eq(bookings.providerId, providerId))
+      .orderBy(desc(bookings.date));
+
+    const results = await Promise.all(
+      bookingsList.map(async (booking) => {
+        const [client] = await db.select().from(users).where(eq(users.id, booking.clientId));
+        const [service] = await db.select().from(services).where(eq(services.id, booking.serviceId));
+        return {
+          ...booking,
+          client: client ? { id: client.id, name: client.name, phone: client.phone } : null,
+          service: service ? { id: service.id, name: service.name, duration: service.duration } : null,
+        };
+      })
+    );
+    return results;
   }
 
   async createBooking(booking: InsertBooking): Promise<Booking> {
