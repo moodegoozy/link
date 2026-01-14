@@ -26,8 +26,12 @@ export default function AdminSidebar({ activePath }: AdminSidebarProps) {
     <aside className="w-64 bg-gradient-to-b from-[#F5F0EB] to-[#EDE8E3] min-h-screen fixed right-0 top-0 border-l border-[#E8B4B8]/20">
       <div className="p-6 border-b border-[#E8B4B8]/30">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] rounded-2xl flex items-center justify-center shadow-md">
-            <span className="text-white text-xl">👑</span>
+          <div className="w-12 h-12 rounded-xl overflow-hidden shadow-md">
+            <img
+              src="/logo.png"
+              alt="لينك"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div>
             <h1 className="text-[#2C2C2C] font-bold text-lg">لينك</h1>

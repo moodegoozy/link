@@ -42,8 +42,12 @@ export default function AdminLogin() {
       <div className="w-full max-w-md">
         <div className="bg-white rounded-3xl shadow-xl p-8 border border-[#E8B4B8]/20">
           <div className="text-center mb-8">
-            <div className="w-20 h-20 bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-              <span className="text-3xl text-white">👑</span>
+            <div className="w-24 h-24 rounded-2xl overflow-hidden mx-auto mb-4 shadow-lg">
+              <img
+                src="/logo.png"
+                alt="لينك"
+                className="w-full h-full object-cover"
+              />
             </div>
             <h1 className="text-2xl font-bold text-[#2C2C2C]">لينك - لوحة التحكم</h1>
             <p className="text-[#7A7A7A] mt-2">تسجيل دخول المدير</p>

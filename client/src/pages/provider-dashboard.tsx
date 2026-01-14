@@ -84,7 +84,12 @@ export default function ProviderDashboard() {
       <div className="min-h-screen bg-[#F5F0EB]">
         <div className="bg-gradient-to-bl from-[#E8B4B8] to-[#D4979C] px-4 pt-12 pb-8 rounded-b-3xl">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-xl font-bold text-white">لوحة التحكم</h1>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/20">
+                <img src="/logo.png" alt="لينك" className="w-full h-full object-cover" />
+              </div>
+              <h1 className="text-xl font-bold text-white">لوحة التحكم</h1>
+            </div>
             <button
               onClick={() => setLocation("/notifications")}
               className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"

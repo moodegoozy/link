@@ -25,9 +25,14 @@ export default function Home() {
       <div className="min-h-screen bg-[#F5F0EB] pb-24">
         <div className="bg-gradient-to-b from-[#FDF2F4] to-white px-4 pt-12 pb-6">
           <div className="flex items-center justify-between mb-6">
-            <div>
-              <p className="text-[#8B7B7B] text-sm mb-1">أهلاً بكِ</p>
-              <h1 className="text-xl font-bold text-[#5D4E4E]">ماذا تبحثين اليوم؟</h1>
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl overflow-hidden shadow-sm">
+                <img src="/logo.png" alt="لينك" className="w-full h-full object-cover" />
+              </div>
+              <div>
+                <p className="text-[#8B7B7B] text-sm mb-1">أهلاً بكِ</p>
+                <h1 className="text-xl font-bold text-[#5D4E4E]">ماذا تبحثين اليوم؟</h1>
+              </div>
             </div>
             <button 
               onClick={() => setLocation("/notifications")}

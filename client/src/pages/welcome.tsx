@@ -50,7 +50,7 @@ export default function Welcome() {
   return (
     <div className="app-container" data-testid="welcome-screen">
       <div className="min-h-screen flex flex-col bg-white">
-        <div className="p-4 flex justify-start">
+        <div className="p-4 flex justify-between items-center">
           <button
             onClick={skipToLogin}
             className="text-[#8B7B7B] text-sm font-medium hover:text-[#E8B4B8] transition-colors"
@@ -58,6 +58,9 @@ export default function Welcome() {
           >
             تخطي
           </button>
+          <div className="w-10 h-10 rounded-lg overflow-hidden">
+            <img src="/logo.png" alt="لينك" className="w-full h-full object-cover" />
+          </div>
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center px-8">
