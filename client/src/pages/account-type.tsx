@@ -1,37 +1,14 @@
 import { useLocation } from "wouter";
-import { useAuth } from "@/contexts/AuthContext";
-import { useEffect } from "react";
-import { providers as providersApi } from "@/lib/api";
 
 export default function AccountType() {
   const [, setLocation] = useLocation();
-  const { user } = useAuth();
-
-  useEffect(() => {
-    if (user) {
-      if (user.role === "provider") {
-        checkProviderProfile();
-      } else {
-        setLocation("/home");
-      }
-    }
-  }, [user]);
-
-  const checkProviderProfile = async () => {
-    try {
-      await providersApi.getMyProfile();
-      setLocation("/provider-dashboard");
-    } catch (error) {
-      setLocation("/join-provider");
-    }
-  };
 
   const handleSelectClient = () => {
     setLocation("/home");
   };
 
   const handleSelectProvider = () => {
-    setLocation("/join-provider");
+    setLocation("/provider-dashboard");
   };
 
   return (
