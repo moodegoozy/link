@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import LocationPicker from "@/components/LocationPicker";
 
 import avatar1 from "@assets/stock_images/professional_woman_p_6e3db3c1.jpg";
 
@@ -29,6 +30,7 @@ export default function ProviderRegister() {
     packages: "",
     city: "",
     neighborhood: "",
+    location: null as { lat: number; lng: number } | null,
     workingDays: [] as string[],
     workStart: "09:00",
     workEnd: "21:00",
@@ -480,15 +482,11 @@ export default function ProviderRegister() {
 
               <div>
                 <label className="block text-sm font-medium text-[#5D4E4E] mb-2">تحديد الموقع على الخريطة</label>
-                <button 
-                  className="w-full h-48 bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] rounded-2xl flex flex-col items-center justify-center gap-3"
-                  data-testid="button-map"
-                >
-                  <svg className="w-12 h-12 text-white opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                  </svg>
-                  <span className="text-white font-medium">اضغطي لتحديد موقعك</span>
-                </button>
+                <LocationPicker
+                  value={formData.location}
+                  onChange={(loc) => updateField("location", loc)}
+                  height="220px"
+                />
               </div>
             </div>
           )}
