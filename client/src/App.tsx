@@ -40,6 +40,7 @@ import ProviderProfile from "@/pages/provider-profile";
 import ProviderEarnings from "@/pages/provider-earnings";
 import ProviderSchedule from "@/pages/provider-schedule";
 import ProviderChats from "@/pages/provider-chats";
+import ProviderChat from "@/pages/provider-chat";
 import Account from "@/pages/account";
 import EditProfile from "@/pages/edit-profile";
 import Settings from "@/pages/settings";
@@ -85,6 +86,7 @@ function Router() {
       <Route path="/provider-earnings" component={ProviderEarnings} />
       <Route path="/provider-schedule" component={ProviderSchedule} />
       <Route path="/provider-chats" component={ProviderChats} />
+      <Route path="/provider-chat/:id" component={ProviderChat} />
       <Route path="/account" component={Account} />
       <Route path="/edit-profile" component={EditProfile} />
       <Route path="/settings" component={Settings} />

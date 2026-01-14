@@ -51,7 +51,7 @@ export default function ProviderChats() {
               {clientChats.map((chat, index) => (
                 <button
                   key={chat.id}
-                  onClick={() => setLocation(`/chat/${chat.id}`)}
+                  onClick={() => setLocation(`/provider-chat/${chat.id}`)}
                   className={`w-full flex items-center gap-4 p-4 hover:bg-[#FDF2F4] transition-colors text-right ${
                     index < clientChats.length - 1 ? "border-b border-[#E8DDD4]" : ""
                   }`}
