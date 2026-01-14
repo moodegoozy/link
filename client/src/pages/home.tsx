@@ -1,9 +1,6 @@
 import { useLocation } from "wouter";
 import BottomNav from "@/components/BottomNav";
-
-import avatar1 from "@assets/stock_images/professional_woman_p_6e3db3c1.jpg";
-import avatar2 from "@assets/stock_images/professional_woman_p_614c779d.jpg";
-import avatar3 from "@assets/stock_images/professional_woman_p_66edbd60.jpg";
+import { useProviders } from "@/hooks/useProviders";
 
 import catBeauty from "@assets/stock_images/makeup_beauty_cosmet_afe6516a.jpg";
 import catHair from "@assets/stock_images/hair_styling_hairdre_b2a3f2bd.jpg";
@@ -19,44 +16,9 @@ const categories = [
   { id: 5, name: "عرائس", image: catBridal },
 ];
 
-const providers = [
-  {
-    id: 1,
-    name: "سارة الأحمد",
-    specialty: "خبيرة تجميل",
-    rating: 4.9,
-    reviews: 128,
-    price: "150",
-    distance: "2.5 كم",
-    services: ["مكياج", "عناية بالبشرة"],
-    avatar: avatar1,
-  },
-  {
-    id: 2,
-    name: "نورة العلي",
-    specialty: "مصففة شعر",
-    rating: 4.8,
-    reviews: 95,
-    price: "120",
-    distance: "3.2 كم",
-    services: ["قص", "صبغة", "تصفيف"],
-    avatar: avatar2,
-  },
-  {
-    id: 3,
-    name: "هند السالم",
-    specialty: "أخصائية أظافر",
-    rating: 4.7,
-    reviews: 76,
-    price: "80",
-    distance: "1.8 كم",
-    services: ["مناكير", "باديكير"],
-    avatar: avatar3,
-  },
-];
-
 export default function Home() {
   const [, setLocation] = useLocation();
+  const { data: providersData, isLoading } = useProviders();
 
   return (
     <div className="app-container" data-testid="home-screen">
@@ -150,51 +112,57 @@ export default function Home() {
           </div>
 
           <div className="space-y-4">
-            {providers.map((provider) => (
-              <button
-                key={provider.id}
-                onClick={() => setLocation(`/provider/${provider.id}`)}
-                className="w-full bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all text-right"
-                data-testid={`provider-card-${provider.id}`}
-              >
-                <div className="flex gap-4">
-                  <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0">
-                    <img src={provider.avatar} alt={provider.name} className="w-full h-full object-cover" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between mb-1">
-                      <h3 className="font-bold text-[#5D4E4E]">{provider.name}</h3>
-                      <div className="flex items-center gap-1 bg-[#FDF2F4] px-2 py-1 rounded-lg">
-                        <span className="text-sm font-medium text-[#5D4E4E]">{provider.rating}</span>
-                        <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
+            {isLoading ? (
+              <div className="text-center text-[#8B7B7B] py-8">جاري التحميل...</div>
+            ) : providersData && providersData.length > 0 ? (
+              providersData.map((provider: any) => (
+                <button
+                  key={provider.id}
+                  onClick={() => setLocation(`/provider/${provider.id}`)}
+                  className="w-full bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all text-right"
+                  data-testid={`provider-card-${provider.id}`}
+                >
+                  <div className="flex gap-4">
+                    <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#E8B4B8] to-[#D4979C]">
+                      {provider.imageUrl && (
+                        <img src={provider.imageUrl} alt={provider.businessName} className="w-full h-full object-cover" />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between mb-1">
+                        <h3 className="font-bold text-[#5D4E4E]">{provider.businessName}</h3>
+                        <div className="flex items-center gap-1 bg-[#FDF2F4] px-2 py-1 rounded-lg">
+                          <span className="text-sm font-medium text-[#5D4E4E]">{provider.rating}</span>
+                          <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                          </svg>
+                        </div>
+                      </div>
+                      <p className="text-sm text-[#8B7B7B] mb-2">{provider.category}</p>
+                      <div className="flex flex-wrap gap-1 mb-2">
+                        <span className="text-xs bg-[#F5F0EB] text-[#8B7B7B] px-2 py-1 rounded-md">
+                          {provider.experience} سنوات خبرة
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-[#A99999] flex items-center gap-1">
+                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                          {provider.city}
+                        </span>
+                        <span className="text-[#E8B4B8] font-bold text-sm">
+                          {provider.reviewCount} تقييم
+                        </span>
                       </div>
                     </div>
-                    <p className="text-sm text-[#8B7B7B] mb-2">{provider.specialty}</p>
-                    <div className="flex flex-wrap gap-1 mb-2">
-                      {provider.services.map((service, i) => (
-                        <span key={i} className="text-xs bg-[#F5F0EB] text-[#8B7B7B] px-2 py-1 rounded-md">
-                          {service}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-[#A99999] flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        {provider.distance}
-                      </span>
-                      <span className="text-[#E8B4B8] font-bold">
-                        من {provider.price} ر.س
-                      </span>
-                    </div>
                   </div>
-                </div>
-              </button>
-            ))}
+                </button>
+              ))
+            ) : (
+              <div className="text-center text-[#8B7B7B] py-8">لا توجد مقدمات خدمات متاحة</div>
+            )}
           </div>
         </div>
 
