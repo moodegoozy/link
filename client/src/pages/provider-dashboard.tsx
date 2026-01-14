@@ -61,6 +61,7 @@ export default function ProviderDashboard() {
 
   const menuItems = [
     { id: "bookings", icon: "📅", label: "الحجوزات", count: stats.pending, route: "/provider-bookings" },
+    { id: "chats", icon: "💬", label: "المحادثات", count: 2, route: "/provider-chats" },
     { id: "services", icon: "💅", label: "خدماتي", route: "/provider-services" },
     { id: "reviews", icon: "⭐", label: "التقييمات", count: provider?.reviewCount, route: "/provider-reviews" },
     { id: "earnings", icon: "💰", label: "الأرباح", route: "/provider-earnings" },
