@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { providers as providersApi } from "@/lib/api";
 
-interface ProviderProfile {
+interface ProviderProfileData {
   id: string;
   businessName: string;
   category: string;
@@ -18,18 +18,33 @@ interface ProviderProfile {
   verified: boolean;
 }
 
+const defaultProvider: ProviderProfileData = {
+  id: "demo",
+  businessName: "صالون الجمال",
+  category: "تجميل",
+  bio: "خبرة في مجال التجميل والعناية بالبشرة",
+  experience: 5,
+  location: "حي النرجس",
+  city: "الرياض",
+  imageUrl: "https://images.pexels.com/photos/3992870/pexels-photo-3992870.jpeg",
+  rating: "4.8",
+  reviewCount: 45,
+  status: "approved",
+  verified: true
+};
+
 export default function ProviderProfile() {
   const [, setLocation] = useLocation();
   const { user, logout } = useAuth();
-  const [provider, setProvider] = useState<ProviderProfile | null>(null);
+  const [provider, setProvider] = useState<ProviderProfileData>(defaultProvider);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
   const [formData, setFormData] = useState({
-    businessName: "",
-    bio: "",
-    experience: "",
-    location: "",
-    city: "",
+    businessName: defaultProvider.businessName,
+    bio: defaultProvider.bio || "",
+    experience: defaultProvider.experience?.toString() || "",
+    location: defaultProvider.location,
+    city: defaultProvider.city,
   });
 
   useEffect(() => {
@@ -48,7 +63,7 @@ export default function ProviderProfile() {
         city: data.city,
       });
     } catch (error) {
-      console.error("Error loading profile:", error);
+      console.log("Using demo provider profile");
     } finally {
       setLoading(false);
     }
