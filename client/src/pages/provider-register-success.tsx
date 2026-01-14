@@ -36,11 +36,11 @@ export default function ProviderRegisterSuccess() {
         </div>
 
         <button
-          onClick={() => setLocation("/home")}
+          onClick={() => setLocation("/provider-dashboard")}
           className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg"
           data-testid="button-home"
         >
-          العودة للرئيسية
+          الذهاب للوحة التحكم
         </button>
       </div>
     </div>

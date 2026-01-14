@@ -1,15 +1,33 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import { useAuth } from "@/contexts/AuthContext";
+import { providers as providersApi } from "@/lib/api";
 
 export default function Splash() {
   const [, setLocation] = useLocation();
+  const { user, loading } = useAuth();
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLocation("/welcome");
+    const timer = setTimeout(async () => {
+      if (loading) return;
+      
+      if (user) {
+        if (user.role === "provider") {
+          try {
+            await providersApi.getMyProfile();
+            setLocation("/provider-dashboard");
+          } catch {
+            setLocation("/join-provider");
+          }
+        } else {
+          setLocation("/home");
+        }
+      } else {
+        setLocation("/welcome");
+      }
     }, 2500);
     return () => clearTimeout(timer);
-  }, [setLocation]);
+  }, [setLocation, user, loading]);
 
   return (
     <div className="app-container" data-testid="splash-screen">

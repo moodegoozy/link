@@ -1,7 +1,38 @@
 import { useLocation } from "wouter";
+import { useAuth } from "@/contexts/AuthContext";
+import { useEffect } from "react";
+import { providers as providersApi } from "@/lib/api";
 
 export default function AccountType() {
   const [, setLocation] = useLocation();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (user) {
+      if (user.role === "provider") {
+        checkProviderProfile();
+      } else {
+        setLocation("/home");
+      }
+    }
+  }, [user]);
+
+  const checkProviderProfile = async () => {
+    try {
+      await providersApi.getMyProfile();
+      setLocation("/provider-dashboard");
+    } catch (error) {
+      setLocation("/join-provider");
+    }
+  };
+
+  const handleSelectClient = () => {
+    setLocation("/home");
+  };
+
+  const handleSelectProvider = () => {
+    setLocation("/join-provider");
+  };
 
   return (
     <div className="app-container" data-testid="account-type-screen">
@@ -26,7 +57,7 @@ export default function AccountType() {
 
           <div className="space-y-4">
             <button
-              onClick={() => setLocation("/home")}
+              onClick={handleSelectClient}
               className="w-full p-6 rounded-2xl border-2 border-[#E8DDD4] bg-white hover:border-[#E8B4B8] hover:bg-[#FDF2F4] transition-all group text-right"
               data-testid="button-client"
             >
@@ -49,7 +80,7 @@ export default function AccountType() {
             </button>
 
             <button
-              onClick={() => setLocation("/home")}
+              onClick={handleSelectProvider}
               className="w-full p-6 rounded-2xl border-2 border-[#E8DDD4] bg-white hover:border-[#E8B4B8] hover:bg-[#FDF2F4] transition-all group text-right"
               data-testid="button-provider"
             >
