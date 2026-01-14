@@ -163,3 +163,25 @@ export const messages = {
       body: JSON.stringify(data),
     }),
 };
+
+// Stripe
+export const stripe = {
+  getPublishableKey: () => fetchAPI("/stripe/publishable-key"),
+  getProducts: () => fetchAPI("/stripe/products"),
+  getProductsWithPrices: () => fetchAPI("/stripe/products-with-prices"),
+  createCheckout: (data: { priceId: string; serviceId?: string; bookingId?: string }) =>
+    fetchAPI("/stripe/checkout", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  createSubscriptionCheckout: (data: { priceId: string }) =>
+    fetchAPI("/stripe/subscription-checkout", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  getSubscription: () => fetchAPI("/stripe/subscription"),
+  createPortalSession: () =>
+    fetchAPI("/stripe/portal", {
+      method: "POST",
+    }),
+};

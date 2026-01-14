@@ -35,6 +35,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByPhone(phone: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId?: string; stripeSubscriptionId?: string }): Promise<User | undefined>;
 
   // Providers
   getProvider(id: string): Promise<Provider | undefined>;
@@ -98,6 +99,18 @@ export class DatabaseStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db.insert(users).values(insertUser).returning();
     return user;
+  }
+
+  async updateUserStripeInfo(
+    userId: string,
+    stripeInfo: { stripeCustomerId?: string; stripeSubscriptionId?: string }
+  ): Promise<User | undefined> {
+    const [updated] = await db
+      .update(users)
+      .set(stripeInfo)
+      .where(eq(users.id, userId))
+      .returning();
+    return updated || undefined;
   }
 
   // Providers

@@ -24,6 +24,7 @@ import Booking from "@/pages/booking";
 import BookingConfirmation from "@/pages/booking-confirmation";
 import Payment from "@/pages/payment";
 import PaymentSuccess from "@/pages/payment-success";
+import PaymentCancel from "@/pages/payment-cancel";
 import Chats from "@/pages/chats";
 import Chat from "@/pages/chat";
 import Notifications from "@/pages/notifications";
@@ -57,6 +58,8 @@ function Router() {
       <Route path="/booking/:id" component={Booking} />
       <Route path="/booking-confirmation" component={BookingConfirmation} />
       <Route path="/payment" component={Payment} />
+      <Route path="/payment/success" component={PaymentSuccess} />
+      <Route path="/payment/cancel" component={PaymentCancel} />
       <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/chats" component={Chats} />
       <Route path="/chat/:id" component={Chat} />
