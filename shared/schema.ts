@@ -9,6 +9,9 @@ export const bookingStatusEnum = pgEnum("booking_status", ["pending", "confirmed
 export const providerStatusEnum = pgEnum("provider_status", ["pending", "approved", "rejected"]);
 export const paymentMethodEnum = pgEnum("payment_method", ["cash", "card"]);
 export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "refunded"]);
+export const adminRoleEnum = pgEnum("admin_role", ["super_admin", "financial", "support", "reviewer"]);
+export const reportStatusEnum = pgEnum("report_status", ["open", "in_review", "closed"]);
+export const reportTypeEnum = pgEnum("report_type", ["complaint", "suggestion", "bug", "other"]);
 
 // Users table
 export const users = pgTable("users", {
@@ -110,6 +113,84 @@ export const messages = pgTable("messages", {
   senderId: varchar("sender_id").notNull().references(() => users.id),
   content: text("content").notNull(),
   read: boolean("read").default(false),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Admin users
+export const admins = pgTable("admins", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  password: text("password").notNull(),
+  name: text("name").notNull(),
+  role: adminRoleEnum("role").notNull().default("support"),
+  isActive: boolean("is_active").default(true),
+  lastLoginAt: timestamp("last_login_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Admin activity log
+export const adminActivityLog = pgTable("admin_activity_log", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  adminId: varchar("admin_id").notNull().references(() => admins.id),
+  action: text("action").notNull(),
+  targetType: text("target_type"),
+  targetId: varchar("target_id"),
+  details: text("details"),
+  ipAddress: varchar("ip_address", { length: 45 }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Reports/Complaints
+export const reports = pgTable("reports", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  reporterId: varchar("reporter_id").notNull().references(() => users.id),
+  reportedId: varchar("reported_id").references(() => users.id),
+  reportedProviderId: varchar("reported_provider_id").references(() => providers.id),
+  type: reportTypeEnum("type").notNull().default("complaint"),
+  status: reportStatusEnum("status").notNull().default("open"),
+  subject: text("subject").notNull(),
+  description: text("description").notNull(),
+  adminResponse: text("admin_response"),
+  assignedAdminId: varchar("assigned_admin_id").references(() => admins.id),
+  resolvedAt: timestamp("resolved_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Categories (admin-managed)
+export const categories = pgTable("categories", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  nameAr: text("name_ar").notNull(),
+  icon: text("icon"),
+  color: varchar("color", { length: 7 }),
+  sortOrder: integer("sort_order").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Admin notifications
+export const adminNotifications = pgTable("admin_notifications", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  adminId: varchar("admin_id").references(() => admins.id),
+  title: text("title").notNull(),
+  message: text("message").notNull(),
+  type: text("type").notNull(),
+  read: boolean("read").default(false),
+  actionUrl: text("action_url"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Platform commissions
+export const commissions = pgTable("commissions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  bookingId: varchar("booking_id").notNull().references(() => bookings.id),
+  providerId: varchar("provider_id").notNull().references(() => providers.id),
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
+  commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).notNull(),
+  commissionAmount: decimal("commission_amount", { precision: 10, scale: 2 }).notNull(),
+  providerAmount: decimal("provider_amount", { precision: 10, scale: 2 }).notNull(),
+  isPaid: boolean("is_paid").default(false),
+  paidAt: timestamp("paid_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -248,6 +329,27 @@ export const insertMessageSchema = createInsertSchema(messages).omit({
   createdAt: true,
 });
 
+export const insertAdminSchema = createInsertSchema(admins).omit({
+  id: true,
+  isActive: true,
+  lastLoginAt: true,
+  createdAt: true,
+});
+
+export const insertReportSchema = createInsertSchema(reports).omit({
+  id: true,
+  status: true,
+  adminResponse: true,
+  assignedAdminId: true,
+  resolvedAt: true,
+  createdAt: true,
+});
+
+export const insertCategorySchema = createInsertSchema(categories).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -275,3 +377,16 @@ export type Conversation = typeof conversations.$inferSelect;
 
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
 export type Message = typeof messages.$inferSelect;
+
+export type InsertAdmin = z.infer<typeof insertAdminSchema>;
+export type Admin = typeof admins.$inferSelect;
+
+export type InsertReport = z.infer<typeof insertReportSchema>;
+export type Report = typeof reports.$inferSelect;
+
+export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type Category = typeof categories.$inferSelect;
+
+export type AdminNotification = typeof adminNotifications.$inferSelect;
+export type Commission = typeof commissions.$inferSelect;
+export type AdminActivityLog = typeof adminActivityLog.$inferSelect;
