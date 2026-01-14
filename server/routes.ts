@@ -3,9 +3,11 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { stripeStorage } from "./stripeStorage";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
-import { insertUserSchema, insertProviderSchema, insertServiceSchema, insertBookingSchema, insertReviewSchema, insertFavoriteSchema, insertMessageSchema } from "@shared/schema";
+import { insertUserSchema, insertProviderSchema, insertServiceSchema, insertBookingSchema, insertReviewSchema, insertFavoriteSchema, insertMessageSchema, categories, reports } from "@shared/schema";
 import bcrypt from "bcryptjs";
 import { WebSocketServer, WebSocket } from "ws";
+import { db } from "./db";
+import { eq, asc } from "drizzle-orm";
 
 // Simple session middleware
 const sessions = new Map<string, { userId: string; role: string }>();
@@ -764,6 +766,49 @@ export async function registerRoutes(
       });
 
       res.json({ url: session.url });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Categories API - Connected to admin panel
+  app.get("/api/categories", async (req, res) => {
+    try {
+      const allCategories = await db.select().from(categories)
+        .where(eq(categories.isActive, true))
+        .orderBy(asc(categories.sortOrder));
+      res.json(allCategories);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Reports API - Submit reports from app to admin
+  app.post("/api/reports", requireAuth, async (req: any, res) => {
+    try {
+      const { type, subject, description, reportedId, reportedProviderId } = req.body;
+      
+      const [report] = await db.insert(reports).values({
+        reporterId: req.userId,
+        type: type || "complaint",
+        subject,
+        description,
+        reportedId,
+        reportedProviderId,
+      }).returning();
+
+      res.json(report);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Get user's reports
+  app.get("/api/reports", requireAuth, async (req: any, res) => {
+    try {
+      const userReports = await db.select().from(reports)
+        .where(eq(reports.reporterId, req.userId));
+      res.json(userReports);
     } catch (error: any) {
       res.status(400).json({ error: error.message });
     }
