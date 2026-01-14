@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { useLocation, useSearch } from "wouter";
 import { providers as providersApi } from "@/lib/api";
 
-const recentSearches = ["مكياج عرايس", "صبغة شعر", "تنظيف بشرة", "مساج"];
+const recentSearches = ["ميكب عرايس", "تسريحات شعر", "مناكير", "نقش حناء"];
 const popularServices = [
-  { name: "مكياج", category: "beauty" },
-  { name: "تسريحات شعر", category: "hair" },
-  { name: "مناكير", category: "nails" },
-  { name: "حناء", category: "henna" },
-  { name: "رموش", category: "lashes" },
+  { name: "ميكب آرتست", category: "makeup_artist" },
+  { name: "هير ستايل", category: "hair_style" },
+  { name: "مناكير وبديكير", category: "nails" },
+  { name: "نقش حناء", category: "henna" },
+  { name: "رموش وحواجب", category: "lashes" },
 ];
 
 interface ProviderResult {
@@ -90,14 +90,16 @@ export default function Search() {
 
   const getCategoryLabel = (category: string) => {
     const labels: Record<string, string> = {
-      beauty: "تجميل",
-      hair: "شعر",
-      nails: "أظافر",
-      skincare: "عناية بالبشرة",
-      bridal: "عرائس",
-      henna: "حناء",
-      massage: "مساج",
-      lashes: "رموش",
+      makeup_artist: "ميكب آرتست",
+      hair_style: "هير ستايل",
+      nails: "مناكير وبديكير",
+      henna: "نقش حناء",
+      lashes: "رموش وحواجب",
+      skincare: "تنظيف وعناية بالبشرة",
+      home_hairdresser: "كوافيرة منزلية",
+      event_assistant: "وصيفة للمناسبات",
+      photographer: "مصورة نسائية",
+      other: "خدمات تجميل أخرى",
     };
     return labels[category] || category;
   };

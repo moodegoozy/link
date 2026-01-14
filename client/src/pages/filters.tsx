@@ -2,14 +2,16 @@ import { useState, useEffect } from "react";
 import { useLocation, useSearch } from "wouter";
 
 const categories = [
-  { id: "beauty", name: "تجميل", icon: "💄" },
-  { id: "hair", name: "شعر", icon: "💇‍♀️" },
-  { id: "nails", name: "أظافر", icon: "💅" },
-  { id: "skincare", name: "عناية بالبشرة", icon: "✨" },
-  { id: "bridal", name: "عرائس", icon: "👰" },
-  { id: "henna", name: "حناء", icon: "🎨" },
-  { id: "massage", name: "مساج", icon: "💆‍♀️" },
-  { id: "lashes", name: "رموش", icon: "👁️" },
+  { id: "makeup_artist", name: "ميكب آرتست", icon: "💄" },
+  { id: "hair_style", name: "هير ستايل", icon: "💇‍♀️" },
+  { id: "nails", name: "مناكير وبديكير", icon: "💅" },
+  { id: "henna", name: "نقش حناء", icon: "🎨" },
+  { id: "lashes", name: "رموش وحواجب", icon: "👁️" },
+  { id: "skincare", name: "تنظيف وعناية بالبشرة", icon: "✨" },
+  { id: "home_hairdresser", name: "كوافيرة منزلية", icon: "💇‍♀️" },
+  { id: "event_assistant", name: "وصيفة للمناسبات", icon: "👰" },
+  { id: "photographer", name: "مصورة نسائية", icon: "📷" },
+  { id: "other", name: "خدمات تجميل أخرى", icon: "💎" },
 ];
 
 const sortOptions = [

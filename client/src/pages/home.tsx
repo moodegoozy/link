@@ -4,31 +4,48 @@ import BottomNav from "@/components/BottomNav";
 import { useProviders } from "@/hooks/useProviders";
 import { categoriesApi } from "@/lib/api";
 
-import catBeauty from "@assets/stock_images/makeup_beauty_cosmet_afe6516a.jpg";
+import catMakeup from "@assets/stock_images/makeup_beauty_cosmet_afe6516a.jpg";
 import catHair from "@assets/stock_images/hair_styling_hairdre_b2a3f2bd.jpg";
 import catNails from "@assets/stock_images/nail_art_manicure_be_d05c6eef.jpg";
+import catHenna from "@assets/stock_images/nail_art_manicure_be_9cc12442.jpg";
+import catLashes from "@assets/stock_images/makeup_beauty_cosmet_299f0fb6.jpg";
 import catSkincare from "@assets/stock_images/makeup_beauty_cosmet_2b7eb3ad.jpg";
-import catBridal from "@assets/stock_images/makeup_beauty_cosmet_0d9f8a32.jpg";
+import catPhoto from "@assets/stock_images/professional_woman_p_ce4cba0b.jpg";
 
 const defaultCategoryImages: Record<string, string> = {
-  "تجميل": catBeauty,
-  "شعر": catHair,
-  "أظافر": catNails,
-  "عناية": catSkincare,
-  "عرائس": catBridal,
-  "beauty": catBeauty,
-  "hair": catHair,
+  "ميكب آرتست": catMakeup,
+  "هير ستايل": catHair,
+  "مناكير وبديكير": catNails,
+  "نقش حناء": catHenna,
+  "رموش وحواجب": catLashes,
+  "تنظيف وعناية بالبشرة": catSkincare,
+  "كوافيرة منزلية": catHair,
+  "وصيفة للمناسبات": catMakeup,
+  "مصورة نسائية": catPhoto,
+  "خدمات تجميل أخرى": catMakeup,
+  "makeup_artist": catMakeup,
+  "hair_style": catHair,
   "nails": catNails,
+  "henna": catHenna,
+  "lashes": catLashes,
   "skincare": catSkincare,
-  "bridal": catBridal,
+  "home_hairdresser": catHair,
+  "event_assistant": catMakeup,
+  "photographer": catPhoto,
+  "other": catMakeup,
 };
 
 const fallbackCategories = [
-  { id: "1", nameAr: "تجميل", name: "beauty" },
-  { id: "2", nameAr: "شعر", name: "hair" },
-  { id: "3", nameAr: "أظافر", name: "nails" },
-  { id: "4", nameAr: "عناية", name: "skincare" },
-  { id: "5", nameAr: "عرائس", name: "bridal" },
+  { id: "1", nameAr: "ميكب آرتست", name: "makeup_artist" },
+  { id: "2", nameAr: "هير ستايل", name: "hair_style" },
+  { id: "3", nameAr: "مناكير وبديكير", name: "nails" },
+  { id: "4", nameAr: "نقش حناء", name: "henna" },
+  { id: "5", nameAr: "رموش وحواجب", name: "lashes" },
+  { id: "6", nameAr: "تنظيف وعناية بالبشرة", name: "skincare" },
+  { id: "7", nameAr: "كوافيرة منزلية", name: "home_hairdresser" },
+  { id: "8", nameAr: "وصيفة للمناسبات", name: "event_assistant" },
+  { id: "9", nameAr: "مصورة نسائية", name: "photographer" },
+  { id: "10", nameAr: "خدمات تجميل أخرى", name: "other" },
 ];
 
 export default function Home() {
@@ -112,7 +129,7 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-3">
             {categories.map((cat: any) => {
               const displayName = cat.nameAr || cat.name;
-              const categoryImage = defaultCategoryImages[displayName] || defaultCategoryImages[cat.name] || catBeauty;
+              const categoryImage = defaultCategoryImages[displayName] || defaultCategoryImages[cat.name] || catMakeup;
               return (
                 <button
                   key={cat.id}
