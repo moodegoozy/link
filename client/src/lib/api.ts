@@ -66,6 +66,23 @@ export const providers = {
     if (params?.city) query.set("city", params.city);
     return fetchAPI(`/providers?${query}`);
   },
+  search: (params: {
+    q?: string;
+    categories?: string[];
+    minPrice?: number;
+    maxPrice?: number;
+    city?: string;
+    sortBy?: string;
+  }) => {
+    const query = new URLSearchParams();
+    if (params.q) query.set("q", params.q);
+    if (params.categories?.length) query.set("categories", params.categories.join(","));
+    if (params.minPrice !== undefined) query.set("minPrice", String(params.minPrice));
+    if (params.maxPrice !== undefined) query.set("maxPrice", String(params.maxPrice));
+    if (params.city) query.set("city", params.city);
+    if (params.sortBy) query.set("sortBy", params.sortBy);
+    return fetchAPI(`/providers/search?${query}`);
+  },
   get: (id: string) => fetchAPI(`/providers/${id}`),
   create: (data: any) =>
     fetchAPI("/providers", {

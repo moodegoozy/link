@@ -1,21 +1,74 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
+import { useState, useEffect } from "react";
+import { useLocation, useSearch } from "wouter";
 
-const categories = ["تجميل", "شعر", "أظافر", "عناية", "عرائس"];
-const sortOptions = ["الأقرب", "الأعلى تقييماً", "الأقل سعراً", "الأكثر حجوزات"];
+const categories = [
+  { id: "beauty", name: "تجميل", icon: "💄" },
+  { id: "hair", name: "شعر", icon: "💇‍♀️" },
+  { id: "nails", name: "أظافر", icon: "💅" },
+  { id: "skincare", name: "عناية بالبشرة", icon: "✨" },
+  { id: "bridal", name: "عرائس", icon: "👰" },
+  { id: "henna", name: "حناء", icon: "🎨" },
+  { id: "massage", name: "مساج", icon: "💆‍♀️" },
+  { id: "lashes", name: "رموش", icon: "👁️" },
+];
+
+const sortOptions = [
+  { id: "rating", name: "الأعلى تقييماً", icon: "⭐" },
+  { id: "price_low", name: "الأقل سعراً", icon: "💰" },
+  { id: "price_high", name: "الأعلى سعراً", icon: "💎" },
+  { id: "reviews", name: "الأكثر تقييمات", icon: "📝" },
+];
 
 export default function Filters() {
   const [, setLocation] = useLocation();
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState([0, 500]);
-  const [selectedSort, setSelectedSort] = useState("الأقرب");
-  const [distance, setDistance] = useState(10);
+  const searchString = useSearch();
+  const params = new URLSearchParams(searchString);
+
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(
+    params.get("categories")?.split(",").filter(Boolean) || []
+  );
+  const [minPrice, setMinPrice] = useState<number>(
+    params.get("minPrice") ? Number(params.get("minPrice")) : 0
+  );
+  const [maxPrice, setMaxPrice] = useState<number>(
+    params.get("maxPrice") ? Number(params.get("maxPrice")) : 1000
+  );
+  const [selectedSort, setSelectedSort] = useState<string>(
+    params.get("sortBy") || "rating"
+  );
+  const [searchQuery, setSearchQuery] = useState<string>(
+    params.get("q") || ""
+  );
 
   const toggleCategory = (cat: string) => {
-    setSelectedCategories(prev =>
-      prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]
+    setSelectedCategories((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
     );
   };
+
+  const handleApply = () => {
+    const query = new URLSearchParams();
+    if (searchQuery) query.set("q", searchQuery);
+    if (selectedCategories.length > 0) query.set("categories", selectedCategories.join(","));
+    if (minPrice > 0) query.set("minPrice", String(minPrice));
+    if (maxPrice < 1000) query.set("maxPrice", String(maxPrice));
+    if (selectedSort) query.set("sortBy", selectedSort);
+    
+    setLocation(`/search?${query.toString()}`);
+  };
+
+  const handleReset = () => {
+    setSelectedCategories([]);
+    setMinPrice(0);
+    setMaxPrice(1000);
+    setSelectedSort("rating");
+    setSearchQuery("");
+  };
+
+  const activeFiltersCount = 
+    selectedCategories.length + 
+    (minPrice > 0 ? 1 : 0) + 
+    (maxPrice < 1000 ? 1 : 0);
 
   return (
     <div className="app-container" data-testid="filters-screen">
@@ -23,7 +76,7 @@ export default function Filters() {
         <div className="sticky top-0 bg-white border-b border-[#E8DDD4] px-4 py-4 z-10">
           <div className="flex items-center justify-between">
             <button
-              onClick={() => setLocation("/search")}
+              onClick={() => window.history.back()}
               className="w-10 h-10 rounded-xl bg-[#F5F0EB] flex items-center justify-center"
               data-testid="button-back"
             >
@@ -31,9 +84,16 @@ export default function Filters() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <h1 className="text-lg font-bold text-[#5D4E4E]">الفلاتر</h1>
-            <button 
-              onClick={() => { setSelectedCategories([]); setPriceRange([0, 500]); setDistance(10); }}
+            <h1 className="text-lg font-bold text-[#5D4E4E]">
+              الفلاتر
+              {activeFiltersCount > 0 && (
+                <span className="mr-2 px-2 py-0.5 bg-[#E8B4B8] text-white text-xs rounded-full">
+                  {activeFiltersCount}
+                </span>
+              )}
+            </h1>
+            <button
+              onClick={handleReset}
               className="text-[#E8B4B8] text-sm font-medium"
               data-testid="button-reset"
             >
@@ -42,72 +102,85 @@ export default function Filters() {
           </div>
         </div>
 
-        <div className="flex-1 p-4 space-y-6">
+        <div className="flex-1 p-4 space-y-6 overflow-y-auto">
           <div>
             <h3 className="font-bold text-[#5D4E4E] mb-3">الأقسام</h3>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {categories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => toggleCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    selectedCategories.includes(cat)
+                  key={cat.id}
+                  onClick={() => toggleCategory(cat.id)}
+                  className={`p-3 rounded-xl text-sm font-medium transition-all flex items-center gap-2 ${
+                    selectedCategories.includes(cat.id)
                       ? "bg-[#E8B4B8] text-white"
                       : "bg-[#F5F0EB] text-[#8B7B7B]"
                   }`}
-                  data-testid={`filter-category-${cat}`}
+                  data-testid={`filter-category-${cat.id}`}
                 >
-                  {cat}
+                  <span className="text-lg">{cat.icon}</span>
+                  {cat.name}
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <h3 className="font-bold text-[#5D4E4E] mb-3">نطاق السعر</h3>
-            <div className="flex items-center gap-4">
-              <div className="flex-1">
-                <label className="text-xs text-[#8B7B7B] mb-1 block">من</label>
-                <input
-                  type="number"
-                  value={priceRange[0]}
-                  onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
-                  className="w-full px-3 py-2 border border-[#E8DDD4] rounded-xl text-center"
-                  data-testid="input-price-min"
-                />
+            <h3 className="font-bold text-[#5D4E4E] mb-3">نطاق السعر (ريال سعودي)</h3>
+            <div className="bg-[#F5F0EB] rounded-2xl p-4">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="flex-1">
+                  <label className="text-xs text-[#8B7B7B] mb-1 block">من</label>
+                  <div className="relative">
+                    <input
+                      type="number"
+                      value={minPrice}
+                      onChange={(e) => setMinPrice(Math.max(0, Number(e.target.value)))}
+                      className="w-full px-3 py-3 border-2 border-[#E8DDD4] rounded-xl text-center bg-white focus:border-[#E8B4B8] focus:outline-none"
+                      min="0"
+                      data-testid="input-price-min"
+                    />
+                  </div>
+                </div>
+                <span className="text-[#A99999] mt-4 text-xl">—</span>
+                <div className="flex-1">
+                  <label className="text-xs text-[#8B7B7B] mb-1 block">إلى</label>
+                  <div className="relative">
+                    <input
+                      type="number"
+                      value={maxPrice}
+                      onChange={(e) => setMaxPrice(Math.max(minPrice, Number(e.target.value)))}
+                      className="w-full px-3 py-3 border-2 border-[#E8DDD4] rounded-xl text-center bg-white focus:border-[#E8B4B8] focus:outline-none"
+                      min={minPrice}
+                      data-testid="input-price-max"
+                    />
+                  </div>
+                </div>
               </div>
-              <span className="text-[#A99999] mt-4">-</span>
-              <div className="flex-1">
-                <label className="text-xs text-[#8B7B7B] mb-1 block">إلى</label>
-                <input
-                  type="number"
-                  value={priceRange[1]}
-                  onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
-                  className="w-full px-3 py-2 border border-[#E8DDD4] rounded-xl text-center"
-                  data-testid="input-price-max"
-                />
+              
+              <div className="flex gap-2 flex-wrap">
+                {[
+                  { label: "أقل من 100", min: 0, max: 100 },
+                  { label: "100 - 300", min: 100, max: 300 },
+                  { label: "300 - 500", min: 300, max: 500 },
+                  { label: "أكثر من 500", min: 500, max: 1000 },
+                ].map((range) => (
+                  <button
+                    key={range.label}
+                    onClick={() => {
+                      setMinPrice(range.min);
+                      setMaxPrice(range.max);
+                    }}
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                      minPrice === range.min && maxPrice === range.max
+                        ? "bg-[#E8B4B8] text-white"
+                        : "bg-white text-[#8B7B7B] border border-[#E8DDD4]"
+                    }`}
+                    data-testid={`price-range-${range.min}-${range.max}`}
+                  >
+                    {range.label}
+                  </button>
+                ))}
               </div>
-              <span className="text-[#8B7B7B] mt-4">ر.س</span>
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-[#5D4E4E]">المسافة</h3>
-              <span className="text-[#E8B4B8] font-medium">{distance} كم</span>
-            </div>
-            <input
-              type="range"
-              min="1"
-              max="50"
-              value={distance}
-              onChange={(e) => setDistance(Number(e.target.value))}
-              className="w-full accent-[#E8B4B8]"
-              data-testid="input-distance"
-            />
-            <div className="flex justify-between text-xs text-[#A99999] mt-1">
-              <span>1 كم</span>
-              <span>50 كم</span>
             </div>
           </div>
 
@@ -116,22 +189,33 @@ export default function Filters() {
             <div className="space-y-2">
               {sortOptions.map((option) => (
                 <button
-                  key={option}
-                  onClick={() => setSelectedSort(option)}
-                  className={`w-full flex items-center justify-between p-3 rounded-xl transition-all ${
-                    selectedSort === option
+                  key={option.id}
+                  onClick={() => setSelectedSort(option.id)}
+                  className={`w-full flex items-center justify-between p-4 rounded-xl transition-all ${
+                    selectedSort === option.id
                       ? "bg-[#FDF2F4] border-2 border-[#E8B4B8]"
                       : "bg-[#F5F0EB] border-2 border-transparent"
                   }`}
-                  data-testid={`sort-${option}`}
+                  data-testid={`sort-${option.id}`}
                 >
-                  <span className={selectedSort === option ? "text-[#5D4E4E] font-medium" : "text-[#8B7B7B]"}>
-                    {option}
-                  </span>
-                  {selectedSort === option && (
-                    <svg className="w-5 h-5 text-[#E8B4B8]" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xl">{option.icon}</span>
+                    <span
+                      className={
+                        selectedSort === option.id
+                          ? "text-[#5D4E4E] font-medium"
+                          : "text-[#8B7B7B]"
+                      }
+                    >
+                      {option.name}
+                    </span>
+                  </div>
+                  {selectedSort === option.id && (
+                    <div className="w-6 h-6 rounded-full bg-[#E8B4B8] flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
                   )}
                 </button>
               ))}
@@ -139,13 +223,16 @@ export default function Filters() {
           </div>
         </div>
 
-        <div className="p-4 border-t border-[#E8DDD4]">
+        <div className="p-4 border-t border-[#E8DDD4] bg-white">
           <button
-            onClick={() => setLocation("/search")}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg"
+            onClick={handleApply}
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-2"
             data-testid="button-apply"
           >
-            تطبيق الفلاتر
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            عرض النتائج
           </button>
         </div>
       </div>

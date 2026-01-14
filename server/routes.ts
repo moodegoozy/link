@@ -139,6 +139,29 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/providers/search", async (req, res) => {
+    try {
+      const query = req.query.q as string | undefined;
+      const categories = req.query.categories ? (req.query.categories as string).split(',') : undefined;
+      const minPrice = req.query.minPrice ? Number(req.query.minPrice) : undefined;
+      const maxPrice = req.query.maxPrice ? Number(req.query.maxPrice) : undefined;
+      const city = req.query.city as string | undefined;
+      const sortBy = req.query.sortBy as string | undefined;
+
+      const providers = await storage.searchProviders({
+        query,
+        categories,
+        minPrice,
+        maxPrice,
+        city,
+        sortBy,
+      });
+      res.json(providers);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
   app.get("/api/providers/:id", async (req, res) => {
     try {
       const provider = await storage.getProvider(req.params.id);

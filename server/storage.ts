@@ -137,6 +137,103 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(providers).where(and(...conditions));
   }
 
+  async searchProviders(filters: {
+    query?: string;
+    categories?: string[];
+    minPrice?: number;
+    maxPrice?: number;
+    city?: string;
+    sortBy?: string;
+  }): Promise<any[]> {
+    const categoryMap: Record<string, string[]> = {
+      beauty: ["beauty", "تجميل", "مكياج"],
+      hair: ["hair", "شعر", "تسريحات"],
+      nails: ["nails", "أظافر", "مناكير"],
+      skincare: ["skincare", "عناية بالبشرة", "عناية"],
+      bridal: ["bridal", "عرائس", "عروس"],
+      henna: ["henna", "حناء"],
+      massage: ["massage", "مساج"],
+      lashes: ["lashes", "رموش"],
+    };
+
+    const expandCategories = (cats: string[]): string[] => {
+      const expanded: string[] = [];
+      for (const cat of cats) {
+        if (categoryMap[cat]) {
+          expanded.push(...categoryMap[cat]);
+        } else {
+          expanded.push(cat);
+        }
+      }
+      return expanded;
+    };
+
+    const results = await db
+      .select({
+        provider: providers,
+        minServicePrice: sql<number>`MIN(CAST(${services.price} AS DECIMAL))`.as('min_price'),
+        maxServicePrice: sql<number>`MAX(CAST(${services.price} AS DECIMAL))`.as('max_price'),
+      })
+      .from(providers)
+      .leftJoin(services, eq(providers.id, services.providerId))
+      .where(eq(providers.status, "approved"))
+      .groupBy(providers.id);
+
+    const expandedCategories = filters.categories ? expandCategories(filters.categories) : null;
+
+    let filtered = results.filter((r) => {
+      if (expandedCategories && expandedCategories.length > 0) {
+        const providerCatLower = r.provider.category.toLowerCase();
+        const match = expandedCategories.some(c => providerCatLower.includes(c.toLowerCase()));
+        if (!match) return false;
+      }
+      if (filters.query) {
+        const searchLower = filters.query.toLowerCase();
+        const nameMatch = r.provider.businessName.toLowerCase().includes(searchLower);
+        const categoryMatch = r.provider.category.toLowerCase().includes(searchLower);
+        const bioMatch = r.provider.bio?.toLowerCase().includes(searchLower);
+        if (!nameMatch && !categoryMatch && !bioMatch) return false;
+      }
+      if (filters.city && r.provider.city !== filters.city) return false;
+      
+      const minSvcPrice = r.minServicePrice !== null ? Number(r.minServicePrice) : null;
+      const maxSvcPrice = r.maxServicePrice !== null ? Number(r.maxServicePrice) : null;
+      
+      if (filters.minPrice !== undefined && minSvcPrice !== null) {
+        if (maxSvcPrice !== null && maxSvcPrice < filters.minPrice) return false;
+      }
+      if (filters.maxPrice !== undefined && minSvcPrice !== null) {
+        if (minSvcPrice > filters.maxPrice) return false;
+      }
+      return true;
+    });
+
+    if (filters.sortBy) {
+      switch (filters.sortBy) {
+        case 'rating':
+          filtered.sort((a, b) => Number(b.provider.rating || 0) - Number(a.provider.rating || 0));
+          break;
+        case 'price_low':
+          filtered.sort((a, b) => Number(a.minServicePrice || 9999) - Number(b.minServicePrice || 9999));
+          break;
+        case 'price_high':
+          filtered.sort((a, b) => Number(b.minServicePrice || 0) - Number(a.minServicePrice || 0));
+          break;
+        case 'reviews':
+          filtered.sort((a, b) => (b.provider.reviewCount || 0) - (a.provider.reviewCount || 0));
+          break;
+      }
+    } else {
+      filtered.sort((a, b) => Number(b.provider.rating || 0) - Number(a.provider.rating || 0));
+    }
+
+    return filtered.map((r) => ({
+      ...r.provider,
+      minPrice: r.minServicePrice !== null ? Number(r.minServicePrice) : null,
+      maxPrice: r.maxServicePrice !== null ? Number(r.maxServicePrice) : null,
+    }));
+  }
+
   async createProvider(provider: InsertProvider): Promise<Provider> {
     const [newProvider] = await db.insert(providers).values(provider).returning();
     return newProvider;
