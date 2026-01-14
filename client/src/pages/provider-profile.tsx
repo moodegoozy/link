@@ -82,6 +82,10 @@ export default function ProviderProfile() {
     { icon: "📜", label: "الشروط والأحكام", route: "/legal" },
   ];
 
+  const handleSwitchToClient = () => {
+    setLocation("/home");
+  };
+
   const cities = ["الرياض", "جدة", "مكة المكرمة", "المدينة المنورة", "الدمام", "الخبر", "تبوك", "أبها"];
 
   if (loading) {
@@ -257,6 +261,25 @@ export default function ProviderProfile() {
               </div>
             )}
           </div>
+
+          <button
+            onClick={handleSwitchToClient}
+            className="w-full bg-gradient-to-l from-[#A8D5BA] to-[#7BC490] rounded-2xl p-4 flex items-center gap-4 mb-4 shadow-lg"
+            data-testid="button-switch-to-client"
+          >
+            <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+              <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
+            <div className="flex-1 text-right">
+              <p className="font-bold text-white">التبديل لحساب العميلة</p>
+              <p className="text-white/80 text-sm">تصفحي واحجزي الخدمات</p>
+            </div>
+            <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
 
           <div className="bg-white rounded-2xl overflow-hidden mb-4">
             {menuItems.map((item, index) => (
