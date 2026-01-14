@@ -21,15 +21,15 @@ export default function ProviderRegisterSuccess() {
           <h3 className="font-bold text-[#5D4E4E] mb-3 text-center">ماذا بعد؟</h3>
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#E8B4B8] text-white flex items-center justify-center font-bold text-sm">1</div>
+              <div className="w-8 h-8 rounded-full bg-[#C8929B] text-white flex items-center justify-center font-bold text-sm">1</div>
               <span className="text-sm text-[#8B7B7B]">مراجعة البيانات والصور</span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#E8B4B8] text-white flex items-center justify-center font-bold text-sm">2</div>
+              <div className="w-8 h-8 rounded-full bg-[#C8929B] text-white flex items-center justify-center font-bold text-sm">2</div>
               <span className="text-sm text-[#8B7B7B]">التواصل معك للتأكيد</span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#E8B4B8] text-white flex items-center justify-center font-bold text-sm">3</div>
+              <div className="w-8 h-8 rounded-full bg-[#C8929B] text-white flex items-center justify-center font-bold text-sm">3</div>
               <span className="text-sm text-[#8B7B7B]">تفعيل حسابك وبدء استقبال الحجوزات</span>
             </div>
           </div>
@@ -37,7 +37,7 @@ export default function ProviderRegisterSuccess() {
 
         <button
           onClick={() => setLocation("/provider-dashboard")}
-          className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg"
+          className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg"
           data-testid="button-home"
         >
           الذهاب للوحة التحكم

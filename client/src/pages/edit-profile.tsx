@@ -28,10 +28,10 @@ export default function EditProfile() {
         <div className="flex-1 p-4">
           <div className="flex flex-col items-center mb-8">
             <div className="relative mb-4">
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center">
+              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center">
                 <span className="text-3xl font-bold text-white">ن</span>
               </div>
-              <button className="absolute -bottom-2 -left-2 w-8 h-8 rounded-full bg-[#E8B4B8] flex items-center justify-center shadow-lg">
+              <button className="absolute -bottom-2 -left-2 w-8 h-8 rounded-full bg-[#C8929B] flex items-center justify-center shadow-lg">
                 <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -48,7 +48,7 @@ export default function EditProfile() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] focus:outline-none focus:border-[#E8B4B8]"
+                className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] focus:outline-none focus:border-[#C8929B]"
                 data-testid="input-name"
               />
             </div>
@@ -59,7 +59,7 @@ export default function EditProfile() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] focus:outline-none focus:border-[#E8B4B8]"
+                className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] focus:outline-none focus:border-[#C8929B]"
                 dir="ltr"
                 data-testid="input-email"
               />
@@ -82,7 +82,7 @@ export default function EditProfile() {
         <div className="p-4 border-t border-[#E8DDD4]">
           <button
             onClick={() => setLocation("/account")}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg"
             data-testid="button-save"
           >
             حفظ التغييرات

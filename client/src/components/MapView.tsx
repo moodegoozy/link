@@ -94,7 +94,7 @@ export default function MapView({
                 <p className="text-xs text-[#8B7B7B]">{provider.specialty}</p>
                 <button
                   onClick={() => onProviderClick?.(provider.id)}
-                  className="mt-2 w-full py-1 px-2 rounded-lg bg-[#E8B4B8] text-white text-xs font-medium"
+                  className="mt-2 w-full py-1 px-2 rounded-lg bg-[#C8929B] text-white text-xs font-medium"
                 >
                   عرض الملف
                 </button>

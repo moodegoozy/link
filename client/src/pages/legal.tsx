@@ -153,7 +153,7 @@ export default function Legal() {
               <button
                 key={page.id}
                 onClick={() => setSelectedPage(page.id)}
-                className={`w-full flex items-center gap-4 p-4 text-right hover:bg-[#FADDE1]/30 transition-colors ${
+                className={`w-full flex items-center gap-4 p-4 text-right hover:bg-[#E8D0D5]/30 transition-colors ${
                   i < pages.length - 1 ? "border-b border-[#E8DDD4]" : ""
                 }`}
                 data-testid={`legal-${page.id}`}

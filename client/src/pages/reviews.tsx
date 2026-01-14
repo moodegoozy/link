@@ -38,7 +38,7 @@ export default function Reviews() {
         </div>
 
         <div className="p-4">
-          <div className="bg-[#FDF2F4] rounded-2xl p-6 mb-6">
+          <div className="bg-[#F5E6E8] rounded-2xl p-6 mb-6">
             <div className="flex items-center gap-6">
               <div className="text-center">
                 <p className="text-4xl font-bold text-[#5D4E4E]">4.9</p>
@@ -72,7 +72,7 @@ export default function Reviews() {
             {reviews.map((review) => (
               <div key={review.id} className="bg-[#F5F0EB] rounded-2xl p-4" data-testid={`review-${review.id}`}>
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center">
                     <span className="text-sm font-bold text-white">{review.name.charAt(0)}</span>
                   </div>
                   <div className="flex-1">

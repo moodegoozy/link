@@ -65,7 +65,7 @@ export default function Chat() {
                 <div
                   className={`max-w-[80%] px-4 py-3 rounded-2xl ${
                     msg.sender === "user"
-                      ? "bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white rounded-br-sm"
+                      ? "bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white rounded-br-sm"
                       : "bg-white text-[#5D4E4E] rounded-bl-sm shadow-sm"
                   }`}
                 >
@@ -97,7 +97,7 @@ export default function Chat() {
             <button
               onClick={handleSend}
               disabled={!message.trim()}
-              className="w-10 h-10 rounded-xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] flex items-center justify-center flex-shrink-0 disabled:opacity-50"
+              className="w-10 h-10 rounded-xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] flex items-center justify-center flex-shrink-0 disabled:opacity-50"
               data-testid="button-send"
             >
               <svg className="w-5 h-5 text-white rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">

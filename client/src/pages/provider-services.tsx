@@ -112,7 +112,7 @@ export default function ProviderServices() {
                 setFormData({ name: "", description: "", price: "", duration: "60", category: "تجميل" });
                 setShowAddModal(true);
               }}
-              className="w-10 h-10 rounded-xl bg-[#E8B4B8] flex items-center justify-center"
+              className="w-10 h-10 rounded-xl bg-[#C8929B] flex items-center justify-center"
               data-testid="button-add"
             >
               <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -124,7 +124,7 @@ export default function ProviderServices() {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="w-8 h-8 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : services.length === 0 ? (
           <div className="text-center py-12 px-4">
@@ -135,7 +135,7 @@ export default function ProviderServices() {
             <p className="text-sm text-[#8B7B7B] mb-4">ابدئي بإضافة خدماتك للعملاء</p>
             <button
               onClick={() => setShowAddModal(true)}
-              className="px-6 py-3 bg-[#E8B4B8] text-white rounded-xl font-medium"
+              className="px-6 py-3 bg-[#C8929B] text-white rounded-xl font-medium"
               data-testid="button-add-first"
             >
               إضافة خدمة جديدة
@@ -187,7 +187,7 @@ export default function ProviderServices() {
                     </svg>
                     <span>{service.duration} دقيقة</span>
                   </div>
-                  <span className="font-bold text-[#E8B4B8]">{service.price} ر.س</span>
+                  <span className="font-bold text-[#C8929B]">{service.price} ر.س</span>
                 </div>
               </div>
             ))}
@@ -218,7 +218,7 @@ export default function ProviderServices() {
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     placeholder="مثال: مكياج عروس"
                     data-testid="input-name"
                   />
@@ -229,7 +229,7 @@ export default function ProviderServices() {
                   <textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none resize-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none resize-none"
                     rows={3}
                     placeholder="وصف مختصر للخدمة"
                     data-testid="input-description"
@@ -241,7 +241,7 @@ export default function ProviderServices() {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     data-testid="select-category"
                   >
                     {categories.map((cat) => (
@@ -257,7 +257,7 @@ export default function ProviderServices() {
                       type="number"
                       value={formData.price}
                       onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                      className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                      className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                       placeholder="0"
                       data-testid="input-price"
                     />
@@ -268,7 +268,7 @@ export default function ProviderServices() {
                       type="number"
                       value={formData.duration}
                       onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                      className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                      className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                       placeholder="60"
                       data-testid="input-duration"
                     />
@@ -278,7 +278,7 @@ export default function ProviderServices() {
                 <button
                   onClick={handleSubmit}
                   disabled={!formData.name || !formData.price}
-                  className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold disabled:opacity-50"
+                  className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold disabled:opacity-50"
                   data-testid="button-submit"
                 >
                   {editingService ? "حفظ التعديلات" : "إضافة الخدمة"}

@@ -81,7 +81,7 @@ export default function ProviderEarnings() {
   return (
     <div className="app-container" data-testid="provider-earnings-screen">
       <div className="min-h-screen bg-[#F5F0EB]">
-        <div className="bg-gradient-to-bl from-[#E8B4B8] to-[#D4979C] px-4 pt-12 pb-8 rounded-b-3xl">
+        <div className="bg-gradient-to-bl from-[#C8929B] to-[#B5838D] px-4 pt-12 pb-8 rounded-b-3xl">
           <div className="flex items-center gap-3 mb-6">
             <button
               onClick={() => setLocation("/provider-dashboard")}
@@ -119,7 +119,7 @@ export default function ProviderEarnings() {
               onClick={() => setSelectedPeriod(period.id)}
               className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
                 selectedPeriod === period.id
-                  ? "bg-white text-[#E8B4B8] shadow-sm"
+                  ? "bg-white text-[#C8929B] shadow-sm"
                   : "bg-white/50 text-[#8B7B7B]"
               }`}
               data-testid={`period-${period.id}`}
@@ -131,7 +131,7 @@ export default function ProviderEarnings() {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="w-8 h-8 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : filteredEarnings.length === 0 ? (
           <div className="text-center py-12 px-4">

@@ -112,19 +112,19 @@ export default function AdminBookings() {
                 const sessionId = localStorage.getItem("adminSessionId");
                 window.open(`/api/admin/export/bookings?token=${sessionId}`, "_blank");
               }}
-              className="px-4 py-2 bg-[#E8B4B8] text-white rounded-xl text-sm font-medium hover:bg-[#D4979C] transition"
+              className="px-4 py-2 bg-[#C8929B] text-white rounded-xl text-sm font-medium hover:bg-[#B5838D] transition"
               data-testid="button-export"
             >
               تصدير التقرير
             </button>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#C8929B]/10">
             <div className="flex gap-4 flex-wrap">
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none min-w-[150px] bg-[#F5F0EB]"
+                className="px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none min-w-[150px] bg-[#F5F0EB]"
                 data-testid="select-status"
               >
                 <option value="">جميع الحالات</option>
@@ -136,10 +136,10 @@ export default function AdminBookings() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#C8929B]/10">
             {loading ? (
               <div className="flex items-center justify-center h-64">
-                <div className="animate-spin w-8 h-8 border-4 border-[#E8B4B8] border-t-transparent rounded-full"></div>
+                <div className="animate-spin w-8 h-8 border-4 border-[#C8929B] border-t-transparent rounded-full"></div>
               </div>
             ) : (
               <table className="w-full">
@@ -154,7 +154,7 @@ export default function AdminBookings() {
                     <th className="text-right px-6 py-4 text-sm font-medium text-[#5A5A5A]">الإجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8B4B8]/10">
+                <tbody className="divide-y divide-[#C8929B]/10">
                   {bookings.map((booking) => (
                     <tr key={booking.id} className="hover:bg-[#F5F0EB]/50" data-testid={`booking-row-${booking.id}`}>
                       <td className="px-6 py-4">
@@ -175,7 +175,7 @@ export default function AdminBookings() {
                       <td className="px-6 py-4">{getStatusBadge(booking.status)}</td>
                       <td className="px-6 py-4">
                         <button
-                          className="text-[#E8B4B8] hover:text-[#D4979C] text-sm font-medium"
+                          className="text-[#C8929B] hover:text-[#B5838D] text-sm font-medium"
                           data-testid={`view-booking-${booking.id}`}
                         >
                           التفاصيل
@@ -194,7 +194,7 @@ export default function AdminBookings() {
             )}
 
             {total > 20 && (
-              <div className="flex items-center justify-between px-6 py-4 border-t border-[#E8B4B8]/10">
+              <div className="flex items-center justify-between px-6 py-4 border-t border-[#C8929B]/10">
                 <button
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}

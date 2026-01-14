@@ -117,12 +117,12 @@ export default function AdminReports() {
             <p className="text-[#7A7A7A]">إجمالي {reports.length} بلاغ</p>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#C8929B]/10">
             <div className="flex gap-4 flex-wrap">
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none min-w-[150px] bg-[#F5F0EB]"
+                className="px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none min-w-[150px] bg-[#F5F0EB]"
                 data-testid="select-status"
               >
                 <option value="">جميع الحالات</option>
@@ -133,7 +133,7 @@ export default function AdminReports() {
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none min-w-[150px] bg-[#F5F0EB]"
+                className="px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none min-w-[150px] bg-[#F5F0EB]"
                 data-testid="select-type"
               >
                 <option value="">جميع الأنواع</option>
@@ -145,13 +145,13 @@ export default function AdminReports() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#C8929B]/10">
             {loading ? (
               <div className="flex items-center justify-center h-64">
-                <div className="animate-spin w-8 h-8 border-4 border-[#E8B4B8] border-t-transparent rounded-full"></div>
+                <div className="animate-spin w-8 h-8 border-4 border-[#C8929B] border-t-transparent rounded-full"></div>
               </div>
             ) : (
-              <div className="divide-y divide-[#E8B4B8]/10">
+              <div className="divide-y divide-[#C8929B]/10">
                 {reports.map((report) => (
                   <div
                     key={report.id}
@@ -163,7 +163,7 @@ export default function AdminReports() {
                         <h3 className="font-bold text-[#2C2C2C] mb-1">{report.subject}</h3>
                         <div className="flex items-center gap-3 text-sm">
                           <span className="text-[#7A7A7A]">{getTypeBadge(report.type)}</span>
-                          <span className="text-[#E8B4B8]/50">|</span>
+                          <span className="text-[#C8929B]/50">|</span>
                           <span className="text-[#7A7A7A]">
                             {new Date(report.createdAt).toLocaleDateString("ar-SA")}
                           </span>
@@ -189,7 +189,7 @@ export default function AdminReports() {
                               setSelectedReport(report);
                               setResponse(report.adminResponse || "");
                             }}
-                            className="px-4 py-2 bg-[#E8B4B8] text-white rounded-xl text-sm font-medium hover:bg-[#D4979C]"
+                            className="px-4 py-2 bg-[#C8929B] text-white rounded-xl text-sm font-medium hover:bg-[#B5838D]"
                             data-testid={`respond-${report.id}`}
                           >
                             الرد
@@ -236,7 +236,7 @@ export default function AdminReports() {
                 value={response}
                 onChange={(e) => setResponse(e.target.value)}
                 rows={4}
-                className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none resize-none bg-[#F5F0EB]"
+                className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none resize-none bg-[#F5F0EB]"
                 placeholder="اكتب ردك هنا..."
                 data-testid="input-response"
               />
@@ -258,7 +258,7 @@ export default function AdminReports() {
               </button>
               <button
                 onClick={() => setSelectedReport(null)}
-                className="px-6 bg-[#F5F0EB] text-[#5A5A5A] py-3 rounded-xl font-medium hover:bg-[#E8B4B8]/20"
+                className="px-6 bg-[#F5F0EB] text-[#5A5A5A] py-3 rounded-xl font-medium hover:bg-[#C8929B]/20"
                 data-testid="button-cancel"
               >
                 إلغاء

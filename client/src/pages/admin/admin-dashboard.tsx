@@ -76,50 +76,50 @@ export default function AdminDashboard() {
 
           {loading ? (
             <div className="flex items-center justify-center h-64">
-              <div className="animate-spin w-8 h-8 border-4 border-[#E8B4B8] border-t-transparent rounded-full"></div>
+              <div className="animate-spin w-8 h-8 border-4 border-[#C8929B] border-t-transparent rounded-full"></div>
             </div>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-users">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-users">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 bg-[#E8B4B8]/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[#C8929B]/20 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">👥</span>
                     </div>
-                    <span className="text-[#E8B4B8] text-sm">+12%</span>
+                    <span className="text-[#C8929B] text-sm">+12%</span>
                   </div>
                   <p className="text-3xl font-bold text-[#2C2C2C]">{stats?.usersCount || 0}</p>
                   <p className="text-[#7A7A7A] text-sm">إجمالي المستخدمين</p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-providers">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-providers">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 bg-[#D4979C]/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[#B5838D]/20 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">💼</span>
                     </div>
-                    <span className="text-[#E8B4B8] text-sm">+8%</span>
+                    <span className="text-[#C8929B] text-sm">+8%</span>
                   </div>
                   <p className="text-3xl font-bold text-[#2C2C2C]">{stats?.providersCount || 0}</p>
                   <p className="text-[#7A7A7A] text-sm">مقدمات الخدمة</p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-bookings">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-bookings">
                   <div className="flex items-center justify-between mb-4">
                     <div className="w-12 h-12 bg-[#C88A8E]/20 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">📅</span>
                     </div>
-                    <span className="text-[#E8B4B8] text-sm">+24%</span>
+                    <span className="text-[#C8929B] text-sm">+24%</span>
                   </div>
                   <p className="text-3xl font-bold text-[#2C2C2C]">{stats?.bookingsCount || 0}</p>
                   <p className="text-[#7A7A7A] text-sm">إجمالي الحجوزات</p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-revenue">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-revenue">
                   <div className="flex items-center justify-between mb-4">
                     <div className="w-12 h-12 bg-[#B97A7E]/20 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">💰</span>
                     </div>
-                    <span className="text-[#E8B4B8] text-sm">+15%</span>
+                    <span className="text-[#C8929B] text-sm">+15%</span>
                   </div>
                   <p className="text-3xl font-bold text-[#2C2C2C]">
                     {Number(stats?.totalRevenue || 0).toLocaleString()} ر.س
@@ -129,23 +129,23 @@ export default function AdminDashboard() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-bold text-[#2C2C2C]">طلبات انتظار الموافقة</h3>
-                    <span className="bg-[#E8B4B8]/20 text-[#D4979C] px-3 py-1 rounded-full text-sm">
+                    <span className="bg-[#C8929B]/20 text-[#B5838D] px-3 py-1 rounded-full text-sm">
                       {stats?.pendingProvidersCount || 0}
                     </span>
                   </div>
                   <button
                     onClick={() => setLocation("/admin/providers?status=pending")}
-                    className="w-full bg-[#F5F0EB] text-[#D4979C] py-3 rounded-xl text-sm font-medium hover:bg-[#E8B4B8]/20 transition"
+                    className="w-full bg-[#F5F0EB] text-[#B5838D] py-3 rounded-xl text-sm font-medium hover:bg-[#C8929B]/20 transition"
                     data-testid="action-review-providers"
                   >
                     مراجعة الطلبات
                   </button>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-bold text-[#2C2C2C]">البلاغات المفتوحة</h3>
                     <span className="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm">
@@ -161,26 +161,26 @@ export default function AdminDashboard() {
                   </button>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10">
                   <h3 className="font-bold text-[#2C2C2C] mb-4">روابط سريعة</h3>
                   <div className="space-y-2">
                     <button
                       onClick={() => setLocation("/admin/users")}
-                      className="w-full bg-[#F5F0EB] text-[#5A5A5A] py-2 px-4 rounded-xl text-sm text-right hover:bg-[#E8B4B8]/20 transition flex items-center gap-2"
+                      className="w-full bg-[#F5F0EB] text-[#5A5A5A] py-2 px-4 rounded-xl text-sm text-right hover:bg-[#C8929B]/20 transition flex items-center gap-2"
                       data-testid="action-users"
                     >
                       <span>👥</span> إدارة المستخدمين
                     </button>
                     <button
                       onClick={() => setLocation("/admin/categories")}
-                      className="w-full bg-[#F5F0EB] text-[#5A5A5A] py-2 px-4 rounded-xl text-sm text-right hover:bg-[#E8B4B8]/20 transition flex items-center gap-2"
+                      className="w-full bg-[#F5F0EB] text-[#5A5A5A] py-2 px-4 rounded-xl text-sm text-right hover:bg-[#C8929B]/20 transition flex items-center gap-2"
                       data-testid="action-categories"
                     >
                       <span>📁</span> إدارة التصنيفات
                     </button>
                     <button
                       onClick={() => setLocation("/admin/payments")}
-                      className="w-full bg-[#F5F0EB] text-[#5A5A5A] py-2 px-4 rounded-xl text-sm text-right hover:bg-[#E8B4B8]/20 transition flex items-center gap-2"
+                      className="w-full bg-[#F5F0EB] text-[#5A5A5A] py-2 px-4 rounded-xl text-sm text-right hover:bg-[#C8929B]/20 transition flex items-center gap-2"
                       data-testid="action-payments"
                     >
                       <span>💳</span> التقارير المالية

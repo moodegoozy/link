@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <div className="app-container" data-testid="home-screen">
       <div className="min-h-screen bg-[#F5F0EB] pb-24">
-        <div className="bg-gradient-to-b from-[#FDF2F4] to-white px-4 pt-12 pb-6">
+        <div className="bg-gradient-to-b from-[#F5E6E8] to-white px-4 pt-12 pb-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl overflow-hidden shadow-sm">
@@ -42,7 +42,7 @@ export default function Home() {
               <svg className="w-6 h-6 text-[#5D4E4E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
               </svg>
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#E8B4B8] rounded-full text-white text-xs flex items-center justify-center font-medium">3</span>
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#C8929B] rounded-full text-white text-xs flex items-center justify-center font-medium">3</span>
             </button>
           </div>
 
@@ -58,7 +58,7 @@ export default function Home() {
           </button>
 
           <div 
-            className="mt-4 bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] rounded-2xl p-4 shadow-md"
+            className="mt-4 bg-gradient-to-l from-[#C8929B] to-[#B5838D] rounded-2xl p-4 shadow-md"
             data-testid="promo-banner"
           >
             <div className="flex items-center justify-between">
@@ -80,7 +80,7 @@ export default function Home() {
             <h2 className="text-lg font-bold text-[#5D4E4E]">الأقسام</h2>
             <button 
               onClick={() => setLocation("/categories")}
-              className="text-[#E8B4B8] text-sm font-medium"
+              className="text-[#C8929B] text-sm font-medium"
               data-testid="link-all-categories"
             >
               عرض الكل
@@ -109,7 +109,7 @@ export default function Home() {
             <h2 className="text-lg font-bold text-[#5D4E4E]">القريبات منكِ</h2>
             <button 
               onClick={() => setLocation("/nearby")}
-              className="text-[#E8B4B8] text-sm font-medium"
+              className="text-[#C8929B] text-sm font-medium"
               data-testid="link-nearby"
             >
               عرض الكل
@@ -128,7 +128,7 @@ export default function Home() {
                   data-testid={`provider-card-${provider.id}`}
                 >
                   <div className="flex gap-4">
-                    <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#E8B4B8] to-[#D4979C]">
+                    <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#C8929B] to-[#B5838D]">
                       {provider.imageUrl && (
                         <img src={provider.imageUrl} alt={provider.businessName} className="w-full h-full object-cover" />
                       )}
@@ -136,7 +136,7 @@ export default function Home() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between mb-1">
                         <h3 className="font-bold text-[#5D4E4E]">{provider.businessName}</h3>
-                        <div className="flex items-center gap-1 bg-[#FDF2F4] px-2 py-1 rounded-lg">
+                        <div className="flex items-center gap-1 bg-[#F5E6E8] px-2 py-1 rounded-lg">
                           <span className="text-sm font-medium text-[#5D4E4E]">{provider.rating}</span>
                           <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -157,7 +157,7 @@ export default function Home() {
                           </svg>
                           {provider.city}
                         </span>
-                        <span className="text-[#E8B4B8] font-bold text-sm">
+                        <span className="text-[#C8929B] font-bold text-sm">
                           {provider.reviewCount} تقييم
                         </span>
                       </div>

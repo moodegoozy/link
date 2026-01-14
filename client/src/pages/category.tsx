@@ -25,7 +25,7 @@ export default function Category() {
   return (
     <div className="app-container" data-testid="category-screen">
       <div className="min-h-screen bg-[#F5F0EB] pb-24">
-        <div className="bg-gradient-to-b from-[#FDF2F4] to-white px-4 pt-4 pb-6">
+        <div className="bg-gradient-to-b from-[#F5E6E8] to-white px-4 pt-4 pb-6">
           <div className="flex items-center gap-4 mb-6">
             <button
               onClick={() => setLocation("/categories")}
@@ -47,7 +47,7 @@ export default function Category() {
               <button
                 key={i}
                 className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  i === 0 ? "bg-[#E8B4B8] text-white" : "bg-white text-[#8B7B7B]"
+                  i === 0 ? "bg-[#C8929B] text-white" : "bg-white text-[#8B7B7B]"
                 }`}
                 data-testid={`filter-${i}`}
               >
@@ -68,7 +68,7 @@ export default function Category() {
                 className="w-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all text-right"
                 data-testid={`provider-${provider.id}`}
               >
-                <div className="h-32 bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] relative">
+                <div className="h-32 bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] relative">
                   <div className="absolute bottom-3 right-3 flex items-center gap-1 bg-white/90 backdrop-blur px-2 py-1 rounded-lg">
                     <span className="text-sm font-medium text-[#5D4E4E]">{provider.rating}</span>
                     <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
@@ -81,13 +81,13 @@ export default function Category() {
                   <h3 className="font-bold text-[#5D4E4E] mb-2">{provider.name}</h3>
                   <div className="flex flex-wrap gap-1 mb-3">
                     {provider.services.map((service, i) => (
-                      <span key={i} className="text-xs bg-[#FDF2F4] text-[#D4979C] px-2 py-1 rounded-md">
+                      <span key={i} className="text-xs bg-[#F5E6E8] text-[#B5838D] px-2 py-1 rounded-md">
                         {service}
                       </span>
                     ))}
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#E8B4B8] font-bold">من {provider.price} ر.س</span>
+                    <span className="text-[#C8929B] font-bold">من {provider.price} ر.س</span>
                     <span className="text-xs text-[#A99999]">احجزي الآن</span>
                   </div>
                 </div>

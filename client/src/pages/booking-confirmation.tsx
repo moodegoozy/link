@@ -43,7 +43,7 @@ export default function BookingConfirmation() {
             </div>
             <div className="flex items-center justify-between py-2">
               <span className="text-[#8B7B7B]">المبلغ المطلوب</span>
-              <span className="font-bold text-[#E8B4B8] text-lg">300 ر.س</span>
+              <span className="font-bold text-[#C8929B] text-lg">300 ر.س</span>
             </div>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function BookingConfirmation() {
         <div className="w-full space-y-3">
           <button
             onClick={() => setLocation("/chats")}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-2"
             data-testid="button-chat"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

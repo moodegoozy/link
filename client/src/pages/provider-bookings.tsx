@@ -90,7 +90,7 @@ export default function ProviderBookings() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap flex items-center gap-2 transition-all ${
                 activeTab === tab.id
-                  ? "bg-[#E8B4B8] text-white"
+                  ? "bg-[#C8929B] text-white"
                   : "bg-white text-[#8B7B7B]"
               }`}
               data-testid={`tab-${tab.id}`}
@@ -109,7 +109,7 @@ export default function ProviderBookings() {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="w-8 h-8 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : filteredBookings.length === 0 ? (
           <div className="text-center py-12 px-4">
@@ -159,7 +159,7 @@ export default function ProviderBookings() {
                     }`}>
                       {booking.paymentMethod === "card" ? "بطاقة" : "نقداً"}
                     </span>
-                    <span className="font-bold text-[#E8B4B8]">{booking.totalPrice} ر.س</span>
+                    <span className="font-bold text-[#C8929B]">{booking.totalPrice} ر.س</span>
                   </div>
 
                   {booking.status === "pending" && (
@@ -173,7 +173,7 @@ export default function ProviderBookings() {
                       </button>
                       <button
                         onClick={() => handleUpdateStatus(booking.id, "confirmed")}
-                        className="px-3 py-1.5 rounded-lg bg-[#E8B4B8] text-white text-sm font-medium"
+                        className="px-3 py-1.5 rounded-lg bg-[#C8929B] text-white text-sm font-medium"
                         data-testid={`accept-${booking.id}`}
                       >
                         قبول

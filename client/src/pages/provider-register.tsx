@@ -151,7 +151,7 @@ export default function ProviderRegister() {
               <div
                 key={i}
                 className={`flex-1 h-1.5 rounded-full transition-all ${
-                  i < step ? "bg-[#E8B4B8]" : "bg-[#E8DDD4]"
+                  i < step ? "bg-[#C8929B]" : "bg-[#E8DDD4]"
                 }`}
               />
             ))}
@@ -162,7 +162,7 @@ export default function ProviderRegister() {
           {step === 1 && (
             <div className="space-y-6">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-3">
                   <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
@@ -178,7 +178,7 @@ export default function ProviderRegister() {
                   value={formData.fullName}
                   onChange={(e) => updateField("fullName", e.target.value)}
                   placeholder="أدخلي اسمك الكامل"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                   data-testid="input-fullname"
                 />
               </div>
@@ -192,7 +192,7 @@ export default function ProviderRegister() {
                     value={formData.phone}
                     onChange={(e) => updateField("phone", e.target.value)}
                     placeholder="5XXXXXXXX"
-                    className="flex-1 px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                    className="flex-1 px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                     data-testid="input-phone"
                   />
                 </div>
@@ -205,7 +205,7 @@ export default function ProviderRegister() {
                   value={formData.email}
                   onChange={(e) => updateField("email", e.target.value)}
                   placeholder="example@email.com"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                   data-testid="input-email"
                 />
               </div>
@@ -213,7 +213,7 @@ export default function ProviderRegister() {
               <div>
                 <label className="block text-sm font-medium text-[#5D4E4E] mb-2">صورة العرض *</label>
                 <button 
-                  className="w-full border-2 border-dashed border-[#E8DDD4] rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-[#E8B4B8] transition-colors"
+                  className="w-full border-2 border-dashed border-[#E8DDD4] rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-[#C8929B] transition-colors"
                   data-testid="button-upload-photo"
                 >
                   {formData.profileImage ? (
@@ -236,7 +236,7 @@ export default function ProviderRegister() {
           {step === 2 && (
             <div className="space-y-6">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-3">
                   <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
@@ -254,7 +254,7 @@ export default function ProviderRegister() {
                       onClick={() => updateField("serviceType", cat)}
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                         formData.serviceType === cat
-                          ? "bg-[#E8B4B8] text-white"
+                          ? "bg-[#C8929B] text-white"
                           : "bg-[#F5F0EB] text-[#8B7B7B]"
                       }`}
                       data-testid={`service-type-${cat}`}
@@ -272,7 +272,7 @@ export default function ProviderRegister() {
                   value={formData.specialty}
                   onChange={(e) => updateField("specialty", e.target.value)}
                   placeholder="مثال: مكياج عرائس، صبغات شعر..."
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                   data-testid="input-specialty"
                 />
               </div>
@@ -284,7 +284,7 @@ export default function ProviderRegister() {
                   onChange={(e) => updateField("bio", e.target.value)}
                   placeholder="اكتبي نبذة عن خبراتك ومؤهلاتك..."
                   rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none resize-none"
                   data-testid="input-bio"
                 />
               </div>
@@ -294,7 +294,7 @@ export default function ProviderRegister() {
                 <select
                   value={formData.experience}
                   onChange={(e) => updateField("experience", e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none bg-white"
                   data-testid="select-experience"
                 >
                   <option value="">اختاري</option>
@@ -315,7 +315,7 @@ export default function ProviderRegister() {
                       onClick={() => toggleArrayItem("serviceCities", city)}
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                         formData.serviceCities.includes(city)
-                          ? "bg-[#E8B4B8] text-white"
+                          ? "bg-[#C8929B] text-white"
                           : "bg-[#F5F0EB] text-[#8B7B7B]"
                       }`}
                       data-testid={`city-${city}`}
@@ -332,7 +332,7 @@ export default function ProviderRegister() {
                   <button
                     onClick={() => updateField("canTravel", true)}
                     className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all ${
-                      formData.canTravel ? "bg-[#E8B4B8] text-white" : "bg-[#F5F0EB] text-[#8B7B7B]"
+                      formData.canTravel ? "bg-[#C8929B] text-white" : "bg-[#F5F0EB] text-[#8B7B7B]"
                     }`}
                     data-testid="travel-yes"
                   >
@@ -341,7 +341,7 @@ export default function ProviderRegister() {
                   <button
                     onClick={() => updateField("canTravel", false)}
                     className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all ${
-                      !formData.canTravel ? "bg-[#E8B4B8] text-white" : "bg-[#F5F0EB] text-[#8B7B7B]"
+                      !formData.canTravel ? "bg-[#C8929B] text-white" : "bg-[#F5F0EB] text-[#8B7B7B]"
                     }`}
                     data-testid="travel-no"
                   >
@@ -355,7 +355,7 @@ export default function ProviderRegister() {
           {step === 3 && (
             <div className="space-y-6">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-3">
                   <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
@@ -386,7 +386,7 @@ export default function ProviderRegister() {
                       value={service.name}
                       onChange={(e) => updateService(index, "name", e.target.value)}
                       placeholder="اسم الخدمة"
-                      className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none bg-white"
                       data-testid={`service-name-${index}`}
                     />
                     <div className="flex gap-3">
@@ -396,7 +396,7 @@ export default function ProviderRegister() {
                           value={service.price}
                           onChange={(e) => updateService(index, "price", e.target.value)}
                           placeholder="السعر (ر.س)"
-                          className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none bg-white"
+                          className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none bg-white"
                           data-testid={`service-price-${index}`}
                         />
                       </div>
@@ -406,7 +406,7 @@ export default function ProviderRegister() {
                           value={service.duration}
                           onChange={(e) => updateService(index, "duration", e.target.value)}
                           placeholder="المدة (دقيقة)"
-                          className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none bg-white"
+                          className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none bg-white"
                           data-testid={`service-duration-${index}`}
                         />
                       </div>
@@ -416,7 +416,7 @@ export default function ProviderRegister() {
 
                 <button
                   onClick={addService}
-                  className="w-full py-3 rounded-xl border-2 border-dashed border-[#E8B4B8] text-[#E8B4B8] font-medium flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl border-2 border-dashed border-[#C8929B] text-[#C8929B] font-medium flex items-center justify-center gap-2"
                   data-testid="button-add-service"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -433,7 +433,7 @@ export default function ProviderRegister() {
                   onChange={(e) => updateField("packages", e.target.value)}
                   placeholder="اكتبي تفاصيل العروض أو الباقات إن وجدت..."
                   rows={3}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none resize-none"
                   data-testid="input-packages"
                 />
               </div>
@@ -443,7 +443,7 @@ export default function ProviderRegister() {
           {step === 4 && (
             <div className="space-y-6">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-3">
                   <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -458,7 +458,7 @@ export default function ProviderRegister() {
                 <select
                   value={formData.city}
                   onChange={(e) => updateField("city", e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none bg-white"
                   data-testid="select-city"
                 >
                   <option value="">اختاري المدينة</option>
@@ -475,7 +475,7 @@ export default function ProviderRegister() {
                   value={formData.neighborhood}
                   onChange={(e) => updateField("neighborhood", e.target.value)}
                   placeholder="أدخلي اسم الحي"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                   data-testid="input-neighborhood"
                 />
               </div>
@@ -494,7 +494,7 @@ export default function ProviderRegister() {
           {step === 5 && (
             <div className="space-y-6">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-3">
                   <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
@@ -512,7 +512,7 @@ export default function ProviderRegister() {
                       onClick={() => toggleArrayItem("workingDays", day)}
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                         formData.workingDays.includes(day)
-                          ? "bg-[#E8B4B8] text-white"
+                          ? "bg-[#C8929B] text-white"
                           : "bg-[#F5F0EB] text-[#8B7B7B]"
                       }`}
                       data-testid={`day-${day}`}
@@ -530,7 +530,7 @@ export default function ProviderRegister() {
                     type="time"
                     value={formData.workStart}
                     onChange={(e) => updateField("workStart", e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                     data-testid="input-work-start"
                   />
                 </div>
@@ -540,7 +540,7 @@ export default function ProviderRegister() {
                     type="time"
                     value={formData.workEnd}
                     onChange={(e) => updateField("workEnd", e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                     data-testid="input-work-end"
                   />
                 </div>
@@ -553,7 +553,7 @@ export default function ProviderRegister() {
                   value={formData.closedDays}
                   onChange={(e) => updateField("closedDays", e.target.value)}
                   placeholder="مثال: أيام العيد، إجازات..."
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#E8B4B8] focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD4] focus:border-[#C8929B] focus:outline-none"
                   data-testid="input-closed-days"
                 />
               </div>
@@ -565,7 +565,7 @@ export default function ProviderRegister() {
                     onClick={() => updateField("bookingType", "instant")}
                     className={`w-full p-4 rounded-xl text-right transition-all ${
                       formData.bookingType === "instant"
-                        ? "bg-[#FDF2F4] border-2 border-[#E8B4B8]"
+                        ? "bg-[#F5E6E8] border-2 border-[#C8929B]"
                         : "bg-[#F5F0EB] border-2 border-transparent"
                     }`}
                     data-testid="booking-instant"
@@ -576,7 +576,7 @@ export default function ProviderRegister() {
                         <p className="text-sm text-[#8B7B7B]">العميلات تحجز مباشرة</p>
                       </div>
                       {formData.bookingType === "instant" && (
-                        <svg className="w-5 h-5 text-[#E8B4B8]" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-5 h-5 text-[#C8929B]" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       )}
@@ -586,7 +586,7 @@ export default function ProviderRegister() {
                     onClick={() => updateField("bookingType", "agreement")}
                     className={`w-full p-4 rounded-xl text-right transition-all ${
                       formData.bookingType === "agreement"
-                        ? "bg-[#FDF2F4] border-2 border-[#E8B4B8]"
+                        ? "bg-[#F5E6E8] border-2 border-[#C8929B]"
                         : "bg-[#F5F0EB] border-2 border-transparent"
                     }`}
                     data-testid="booking-agreement"
@@ -597,7 +597,7 @@ export default function ProviderRegister() {
                         <p className="text-sm text-[#8B7B7B]">التنسيق مع العميلة أولاً</p>
                       </div>
                       {formData.bookingType === "agreement" && (
-                        <svg className="w-5 h-5 text-[#E8B4B8]" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-5 h-5 text-[#C8929B]" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       )}
@@ -611,7 +611,7 @@ export default function ProviderRegister() {
           {step === 6 && (
             <div className="space-y-6">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-3">
                   <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
@@ -626,7 +626,7 @@ export default function ProviderRegister() {
                   {[1, 2, 3, 4, 5, 6].map((i) => (
                     <button
                       key={i}
-                      className="aspect-square rounded-2xl border-2 border-dashed border-[#E8DDD4] flex items-center justify-center hover:border-[#E8B4B8] transition-colors"
+                      className="aspect-square rounded-2xl border-2 border-dashed border-[#E8DDD4] flex items-center justify-center hover:border-[#C8929B] transition-colors"
                       data-testid={`gallery-upload-${i}`}
                     >
                       <svg className="w-8 h-8 text-[#A99999]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -641,7 +641,7 @@ export default function ProviderRegister() {
               <div>
                 <label className="block text-sm font-medium text-[#5D4E4E] mb-2">صور قبل وبعد (اختياري)</label>
                 <button 
-                  className="w-full border-2 border-dashed border-[#E8DDD4] rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-[#E8B4B8] transition-colors"
+                  className="w-full border-2 border-dashed border-[#E8DDD4] rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-[#C8929B] transition-colors"
                   data-testid="button-before-after"
                 >
                   <div className="flex gap-4">
@@ -662,7 +662,7 @@ export default function ProviderRegister() {
               <div>
                 <label className="block text-sm font-medium text-[#5D4E4E] mb-2">صور المقر (اختياري)</label>
                 <button 
-                  className="w-full border-2 border-dashed border-[#E8DDD4] rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-[#E8B4B8] transition-colors"
+                  className="w-full border-2 border-dashed border-[#E8DDD4] rounded-2xl p-6 flex flex-col items-center gap-3 hover:border-[#C8929B] transition-colors"
                   data-testid="button-location-photos"
                 >
                   <svg className="w-10 h-10 text-[#A99999]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -677,7 +677,7 @@ export default function ProviderRegister() {
           {step === 7 && (
             <div className="space-y-6">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-3">
                   <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
@@ -708,7 +708,7 @@ export default function ProviderRegister() {
                 </div>
               </div>
 
-              <div className="bg-[#FDF2F4] rounded-2xl p-4">
+              <div className="bg-[#F5E6E8] rounded-2xl p-4">
                 <h3 className="font-bold text-[#5D4E4E] mb-2">الشروط والأحكام</h3>
                 <p className="text-sm text-[#8B7B7B] leading-relaxed mb-4">
                   بالتسجيل في تطبيق لينك كمقدمة خدمة، أوافق على الالتزام بشروط وأحكام التطبيق وسياسة الخصوصية، وأتعهد بتقديم خدمات احترافية وعالية الجودة للعميلات.
@@ -719,7 +719,7 @@ export default function ProviderRegister() {
                   data-testid="checkbox-terms"
                 >
                   <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
-                    formData.agreedToTerms ? "bg-[#E8B4B8] border-[#E8B4B8]" : "border-[#A99999]"
+                    formData.agreedToTerms ? "bg-[#C8929B] border-[#C8929B]" : "border-[#A99999]"
                   }`}>
                     {formData.agreedToTerms && (
                       <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
@@ -749,7 +749,7 @@ export default function ProviderRegister() {
             <button
               onClick={nextStep}
               disabled={!isStepValid(step)}
-              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
               data-testid="button-next"
             >
               التالي
@@ -758,7 +758,7 @@ export default function ProviderRegister() {
             <button
               onClick={handleSubmit}
               disabled={!formData.agreedToTerms}
-              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
               data-testid="button-submit"
             >
               إرسال الطلب

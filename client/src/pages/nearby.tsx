@@ -56,7 +56,7 @@ export default function Nearby() {
             <button 
               onClick={() => setShowMap(!showMap)}
               className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                showMap ? "bg-[#E8B4B8] text-white" : "bg-[#FDF2F4] text-[#E8B4B8]"
+                showMap ? "bg-[#C8929B] text-white" : "bg-[#F5E6E8] text-[#C8929B]"
               }`}
               data-testid="button-toggle-map"
             >
@@ -94,7 +94,7 @@ export default function Nearby() {
                   data-testid={`provider-${provider.id}`}
                 >
                   <div className="flex gap-4">
-                    <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#E8B4B8] to-[#D4979C]">
+                    <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#C8929B] to-[#B5838D]">
                       {provider.imageUrl ? (
                         <img src={provider.imageUrl} alt={provider.businessName} className="w-full h-full object-cover" />
                       ) : (
@@ -119,7 +119,7 @@ export default function Nearby() {
                           </svg>
                           {provider.city}
                         </span>
-                        <span className="text-[#E8B4B8] font-bold text-sm">{provider.reviewCount} تقييم</span>
+                        <span className="text-[#C8929B] font-bold text-sm">{provider.reviewCount} تقييم</span>
                       </div>
                     </div>
                   </div>

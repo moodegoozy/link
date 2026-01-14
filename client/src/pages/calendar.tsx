@@ -116,7 +116,7 @@ export default function Calendar() {
     return (
       <div className="app-container">
         <div className="min-h-screen bg-white flex items-center justify-center">
-          <div className="w-10 h-10 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-10 h-10 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
         </div>
       </div>
     );
@@ -169,9 +169,9 @@ export default function Calendar() {
             </button>
           </div>
 
-          <div className="mb-4 p-3 bg-[#FDF2F4] rounded-xl">
+          <div className="mb-4 p-3 bg-[#F5E6E8] rounded-xl">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-4 h-4 rounded bg-gradient-to-b from-[#E8B4B8] to-[#D4979C]"></div>
+              <div className="w-4 h-4 rounded bg-gradient-to-b from-[#C8929B] to-[#B5838D]"></div>
               <span className="text-sm text-[#5D4E4E]">اليوم المحدد</span>
             </div>
             <div className="flex items-center gap-3 mb-2">
@@ -192,9 +192,9 @@ export default function Calendar() {
                 disabled={!item.available}
                 className={`flex-shrink-0 w-16 py-3 rounded-2xl text-center transition-all ${
                   isDateSelected(item)
-                    ? "bg-gradient-to-b from-[#E8B4B8] to-[#D4979C] text-white shadow-lg"
+                    ? "bg-gradient-to-b from-[#C8929B] to-[#B5838D] text-white shadow-lg"
                     : item.available
-                    ? "bg-[#F5F0EB] text-[#5D4E4E] hover:bg-[#FADDE1] border-2 border-transparent hover:border-[#E8B4B8]"
+                    ? "bg-[#F5F0EB] text-[#5D4E4E] hover:bg-[#E8D0D5] border-2 border-transparent hover:border-[#C8929B]"
                     : "bg-[#F5F0EB] text-[#A99999] opacity-50"
                 }`}
                 data-testid={`date-${item.date}`}
@@ -214,7 +214,7 @@ export default function Calendar() {
                     <button
                       key={slot}
                       onClick={() => setLocation(`/booking/${providerId}`)}
-                      className="py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] text-sm font-medium hover:border-[#E8B4B8] hover:bg-[#FDF2F4] transition-all"
+                      className="py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] text-sm font-medium hover:border-[#C8929B] hover:bg-[#F5E6E8] transition-all"
                       data-testid={`slot-${slot}`}
                     >
                       {slot}
@@ -233,8 +233,8 @@ export default function Calendar() {
               )
             ) : (
               <div className="text-center py-8">
-                <div className="w-16 h-16 rounded-full bg-[#FDF2F4] flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-16 h-16 rounded-full bg-[#F5E6E8] flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                 </div>

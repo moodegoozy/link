@@ -4,7 +4,7 @@ import { useLocation } from "wouter";
 const slides = [
   {
     icon: (
-      <svg className="w-20 h-20 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-20 h-20 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
     ),
@@ -13,7 +13,7 @@ const slides = [
   },
   {
     icon: (
-      <svg className="w-20 h-20 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-20 h-20 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
       </svg>
     ),
@@ -22,7 +22,7 @@ const slides = [
   },
   {
     icon: (
-      <svg className="w-20 h-20 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-20 h-20 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
       </svg>
     ),
@@ -53,7 +53,7 @@ export default function Welcome() {
         <div className="p-4 flex justify-between items-center">
           <button
             onClick={skipToLogin}
-            className="text-[#8B7B7B] text-sm font-medium hover:text-[#E8B4B8] transition-colors"
+            className="text-[#8B7B7B] text-sm font-medium hover:text-[#C8929B] transition-colors"
             data-testid="button-skip"
           >
             تخطي
@@ -64,7 +64,7 @@ export default function Welcome() {
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center px-8">
-          <div className="w-40 h-40 rounded-full bg-[#FDF2F4] flex items-center justify-center mb-8 fade-in">
+          <div className="w-40 h-40 rounded-full bg-[#F5E6E8] flex items-center justify-center mb-8 fade-in">
             {slides[currentSlide].icon}
           </div>
 
@@ -85,7 +85,7 @@ export default function Welcome() {
                 onClick={() => setCurrentSlide(index)}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   index === currentSlide
-                    ? "w-8 bg-[#E8B4B8]"
+                    ? "w-8 bg-[#C8929B]"
                     : "w-2 bg-[#E8DDD4]"
                 }`}
                 data-testid={`indicator-${index}`}
@@ -95,7 +95,7 @@ export default function Welcome() {
 
           <button
             onClick={nextSlide}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg shadow-[#E8B4B8]/30 hover:shadow-xl hover:shadow-[#E8B4B8]/40 transition-all active:scale-[0.98]"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg shadow-[#C8929B]/30 hover:shadow-xl hover:shadow-[#C8929B]/40 transition-all active:scale-[0.98]"
             data-testid="button-next"
           >
             {currentSlide < slides.length - 1 ? "التالي" : "ابدئي الآن"}

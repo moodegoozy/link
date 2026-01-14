@@ -36,7 +36,7 @@ const getIcon = (type: string) => {
     case "booking":
       return { bg: "#A8D5BA", icon: "📅" };
     case "message":
-      return { bg: "#E8B4B8", icon: "💬" };
+      return { bg: "#C8929B", icon: "💬" };
     case "promo":
       return { bg: "#F5D89A", icon: "🎁" };
     case "reminder":
@@ -86,7 +86,7 @@ export default function Notifications() {
             <div className="flex items-center gap-2">
               <h1 className="text-xl font-bold text-[#5D4E4E]">الإشعارات</h1>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-[#E8B4B8] text-white text-xs font-medium">
+                <span className="px-2 py-0.5 rounded-full bg-[#C8929B] text-white text-xs font-medium">
                   {unreadCount} جديد
                 </span>
               )}
@@ -94,7 +94,7 @@ export default function Notifications() {
             {unreadCount > 0 && (
               <button 
                 onClick={handleMarkAllRead}
-                className="text-[#E8B4B8] text-sm font-medium" 
+                className="text-[#C8929B] text-sm font-medium" 
                 data-testid="button-mark-all"
               >
                 قراءة الكل
@@ -109,7 +109,7 @@ export default function Notifications() {
                 onClick={() => setActiveFilter(tab.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                   activeFilter === tab.id
-                    ? "bg-[#E8B4B8] text-white"
+                    ? "bg-[#C8929B] text-white"
                     : "bg-[#F5F0EB] text-[#5D4E4E]"
                 }`}
                 data-testid={`filter-${tab.id}`}
@@ -129,8 +129,8 @@ export default function Notifications() {
                   <button
                     key={notification.id}
                     onClick={() => handleNotificationClick(notification)}
-                    className={`w-full flex items-start gap-4 p-4 text-right transition-colors hover:bg-[#FDF2F4] ${
-                      notification.read ? "bg-white" : "bg-[#FDF2F4]"
+                    className={`w-full flex items-start gap-4 p-4 text-right transition-colors hover:bg-[#F5E6E8] ${
+                      notification.read ? "bg-white" : "bg-[#F5E6E8]"
                     } ${index < filteredNotifications.length - 1 ? "border-b border-[#E8DDD4]" : ""}`}
                     data-testid={`notification-${notification.id}`}
                   >
@@ -149,7 +149,7 @@ export default function Notifications() {
                       </div>
                       <p className="text-sm text-[#8B7B7B] line-clamp-2">{notification.text}</p>
                       {notification.actionUrl && (
-                        <span className="inline-flex items-center gap-1 mt-2 text-xs text-[#E8B4B8] font-medium">
+                        <span className="inline-flex items-center gap-1 mt-2 text-xs text-[#C8929B] font-medium">
                           عرض التفاصيل
                           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -158,7 +158,7 @@ export default function Notifications() {
                       )}
                     </div>
                     {!notification.read && (
-                      <div className="w-2 h-2 rounded-full bg-[#E8B4B8] flex-shrink-0 mt-2" />
+                      <div className="w-2 h-2 rounded-full bg-[#C8929B] flex-shrink-0 mt-2" />
                     )}
                   </button>
                 );
@@ -166,8 +166,8 @@ export default function Notifications() {
             </div>
           ) : (
             <div className="bg-white rounded-2xl p-8 text-center">
-              <div className="w-20 h-20 rounded-full bg-[#FDF2F4] flex items-center justify-center mx-auto mb-4">
-                <svg className="w-10 h-10 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="w-20 h-20 rounded-full bg-[#F5E6E8] flex items-center justify-center mx-auto mb-4">
+                <svg className="w-10 h-10 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
               </div>

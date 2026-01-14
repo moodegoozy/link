@@ -65,12 +65,12 @@ export default function ProviderChat() {
           </div>
         </div>
 
-        <div className="bg-[#FDF2F4] px-4 py-2 flex items-center justify-between">
+        <div className="bg-[#F5E6E8] px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-sm text-[#5D4E4E]">الحجز القادم:</span>
-            <span className="text-sm font-medium text-[#E8B4B8]">السبت 4:00 م - مكياج سهرة</span>
+            <span className="text-sm font-medium text-[#C8929B]">السبت 4:00 م - مكياج سهرة</span>
           </div>
-          <button className="text-xs text-[#E8B4B8] font-medium">
+          <button className="text-xs text-[#C8929B] font-medium">
             تفاصيل
           </button>
         </div>
@@ -85,7 +85,7 @@ export default function ProviderChat() {
                 <div
                   className={`max-w-[80%] px-4 py-3 rounded-2xl ${
                     msg.sender === "provider"
-                      ? "bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white rounded-br-sm"
+                      ? "bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white rounded-br-sm"
                       : "bg-white text-[#5D4E4E] rounded-bl-sm shadow-sm"
                   }`}
                 >
@@ -131,7 +131,7 @@ export default function ProviderChat() {
             <button
               onClick={handleSend}
               disabled={!message.trim()}
-              className="w-10 h-10 rounded-xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] flex items-center justify-center flex-shrink-0 disabled:opacity-50"
+              className="w-10 h-10 rounded-xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] flex items-center justify-center flex-shrink-0 disabled:opacity-50"
               data-testid="button-send"
             >
               <svg className="w-5 h-5 text-white rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">

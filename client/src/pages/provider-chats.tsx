@@ -35,7 +35,7 @@ export default function ProviderChats() {
 
         <div className="p-4">
           <div className="flex gap-2 mb-4 overflow-x-auto scrollbar-hide">
-            <button className="px-4 py-2 rounded-full bg-[#E8B4B8] text-white text-sm font-medium whitespace-nowrap">
+            <button className="px-4 py-2 rounded-full bg-[#C8929B] text-white text-sm font-medium whitespace-nowrap">
               الكل
             </button>
             <button className="px-4 py-2 rounded-full bg-white text-[#5D4E4E] text-sm font-medium whitespace-nowrap">
@@ -52,7 +52,7 @@ export default function ProviderChats() {
                 <button
                   key={chat.id}
                   onClick={() => setLocation(`/provider-chat/${chat.id}`)}
-                  className={`w-full flex items-center gap-4 p-4 hover:bg-[#FDF2F4] transition-colors text-right ${
+                  className={`w-full flex items-center gap-4 p-4 hover:bg-[#F5E6E8] transition-colors text-right ${
                     index < clientChats.length - 1 ? "border-b border-[#E8DDD4]" : ""
                   }`}
                   data-testid={`chat-${chat.id}`}
@@ -62,7 +62,7 @@ export default function ProviderChats() {
                       <img src={chat.avatar} alt={chat.name} className="w-full h-full object-cover" />
                     </div>
                     {chat.unread > 0 && (
-                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#E8B4B8] text-white text-xs flex items-center justify-center">
+                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#C8929B] text-white text-xs flex items-center justify-center">
                         {chat.unread}
                       </span>
                     )}
@@ -73,7 +73,7 @@ export default function ProviderChats() {
                       <span className="text-xs text-[#A99999]">{chat.time}</span>
                     </div>
                     <p className="text-sm text-[#8B7B7B] truncate mb-1">{chat.lastMessage}</p>
-                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#FDF2F4] text-[#E8B4B8] text-xs">
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#F5E6E8] text-[#C8929B] text-xs">
                       {chat.service}
                     </span>
                   </div>
@@ -85,8 +85,8 @@ export default function ProviderChats() {
             </div>
           ) : (
             <div className="bg-white rounded-2xl p-8 text-center">
-              <div className="w-20 h-20 rounded-full bg-[#FDF2F4] flex items-center justify-center mx-auto mb-4">
-                <svg className="w-10 h-10 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="w-20 h-20 rounded-full bg-[#F5E6E8] flex items-center justify-center mx-auto mb-4">
+                <svg className="w-10 h-10 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
               </div>
@@ -109,7 +109,7 @@ export default function ProviderChats() {
             </svg>
             <span className="text-xs mt-1">الحجوزات</span>
           </button>
-          <button className="flex flex-col items-center text-[#E8B4B8]" data-testid="nav-chats">
+          <button className="flex flex-col items-center text-[#C8929B]" data-testid="nav-chats">
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>

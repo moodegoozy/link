@@ -51,7 +51,7 @@ export default function ProviderSubscription() {
 
         <div className="flex-1 p-4">
           <div className="text-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center mx-auto mb-4">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center mx-auto mb-4">
               <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
               </svg>
@@ -60,7 +60,7 @@ export default function ProviderSubscription() {
             <p className="text-[#8B7B7B]">ابدأي رحلتك في تقديم خدماتك للعميلات</p>
           </div>
 
-          <div className="bg-gradient-to-br from-[#FDF2F4] to-[#FADDE1] rounded-3xl p-6 mb-6 relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#F5E6E8] to-[#E8D0D5] rounded-3xl p-6 mb-6 relative overflow-hidden">
             <div className="absolute top-0 left-0 bg-[#A8D5BA] text-white text-xs font-bold px-4 py-2 rounded-br-2xl">
               3 أشهر مجاناً
             </div>
@@ -127,19 +127,19 @@ export default function ProviderSubscription() {
             </h3>
             <ul className="space-y-2 text-sm text-[#8B7B7B]">
               <li className="flex items-start gap-2">
-                <span className="text-[#E8B4B8] font-bold">1.</span>
+                <span className="text-[#C8929B] font-bold">1.</span>
                 سجّلي الآن واستمتعي بـ 3 أشهر مجاناً
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#E8B4B8] font-bold">2.</span>
+                <span className="text-[#C8929B] font-bold">2.</span>
                 لن يتم خصم أي مبلغ خلال الفترة التجريبية
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#E8B4B8] font-bold">3.</span>
+                <span className="text-[#C8929B] font-bold">3.</span>
                 بعد 3 أشهر، يبدأ الاشتراك الشهري بـ 49 ر.س
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#E8B4B8] font-bold">4.</span>
+                <span className="text-[#C8929B] font-bold">4.</span>
                 يمكنك الإلغاء في أي وقت
               </li>
             </ul>
@@ -150,7 +150,7 @@ export default function ProviderSubscription() {
           <button
             onClick={handleSubscribe}
             disabled={loading}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg disabled:opacity-50"
             data-testid="button-subscribe"
           >
             {loading ? "جاري التحميل..." : "ابدأي الآن - 3 أشهر مجاناً"}

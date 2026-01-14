@@ -159,7 +159,7 @@ export default function Search() {
             <button
               type="button"
               onClick={() => setLocation(`/filters?${searchString}`)}
-              className="w-10 h-10 rounded-xl bg-[#E8B4B8] flex items-center justify-center flex-shrink-0 relative"
+              className="w-10 h-10 rounded-xl bg-[#C8929B] flex items-center justify-center flex-shrink-0 relative"
               data-testid="button-filters"
             >
               <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -180,7 +180,7 @@ export default function Search() {
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-bold text-[#5D4E4E]">عمليات البحث الأخيرة</h3>
-                  <button className="text-[#E8B4B8] text-sm" data-testid="button-clear-recent">
+                  <button className="text-[#C8929B] text-sm" data-testid="button-clear-recent">
                     مسح
                   </button>
                 </div>
@@ -209,7 +209,7 @@ export default function Search() {
                   <button
                     key={i}
                     onClick={() => handleQuickSearch(service.name, service.category)}
-                    className="px-4 py-2 bg-[#FDF2F4] text-[#D4979C] rounded-full text-sm font-medium hover:bg-[#FADDE1] transition-colors"
+                    className="px-4 py-2 bg-[#F5E6E8] text-[#B5838D] rounded-full text-sm font-medium hover:bg-[#E8D0D5] transition-colors"
                     data-testid={`popular-${i}`}
                   >
                     {service.name}
@@ -222,7 +222,7 @@ export default function Search() {
           <div className="p-4">
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="w-8 h-8 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-8 h-8 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
               </div>
             ) : results.length > 0 ? (
               <>
@@ -234,11 +234,11 @@ export default function Search() {
                     <button
                       key={result.id}
                       onClick={() => setLocation(`/provider/${result.id}`)}
-                      className="w-full bg-white rounded-2xl p-4 border border-[#E8DDD4] hover:border-[#E8B4B8] transition-all text-right"
+                      className="w-full bg-white rounded-2xl p-4 border border-[#E8DDD4] hover:border-[#C8929B] transition-all text-right"
                       data-testid={`result-${result.id}`}
                     >
                       <div className="flex gap-4">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center flex-shrink-0 overflow-hidden">
                           {result.imageUrl ? (
                             <img
                               src={result.imageUrl}
@@ -268,7 +268,7 @@ export default function Search() {
                             <span className="text-xs text-[#A99999]">{result.city}</span>
                           </div>
                           {result.minPrice !== null && (
-                            <span className="text-[#E8B4B8] font-bold">
+                            <span className="text-[#C8929B] font-bold">
                               {result.minPrice === result.maxPrice
                                 ? `${result.minPrice} ر.س`
                                 : `من ${result.minPrice} إلى ${result.maxPrice} ر.س`}

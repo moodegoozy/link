@@ -71,7 +71,7 @@ export default function AdminUsers() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#C8929B]/10">
             <div className="flex gap-4 flex-wrap">
               <div className="flex-1 min-w-[200px]">
                 <input
@@ -79,14 +79,14 @@ export default function AdminUsers() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="البحث بالاسم أو رقم الهاتف..."
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] focus:ring-2 focus:ring-[#E8B4B8]/20 outline-none bg-[#F5F0EB]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] focus:ring-2 focus:ring-[#C8929B]/20 outline-none bg-[#F5F0EB]"
                   data-testid="input-search"
                 />
               </div>
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none min-w-[150px] bg-[#F5F0EB]"
+                className="px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none min-w-[150px] bg-[#F5F0EB]"
                 data-testid="select-role"
               >
                 <option value="">جميع الأدوار</option>
@@ -96,10 +96,10 @@ export default function AdminUsers() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#C8929B]/10">
             {loading ? (
               <div className="flex items-center justify-center h-64">
-                <div className="animate-spin w-8 h-8 border-4 border-[#E8B4B8] border-t-transparent rounded-full"></div>
+                <div className="animate-spin w-8 h-8 border-4 border-[#C8929B] border-t-transparent rounded-full"></div>
               </div>
             ) : (
               <table className="w-full">
@@ -112,13 +112,13 @@ export default function AdminUsers() {
                     <th className="text-right px-6 py-4 text-sm font-medium text-[#5A5A5A]">الإجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8B4B8]/10">
+                <tbody className="divide-y divide-[#C8929B]/10">
                   {users.map((user) => (
                     <tr key={user.id} className="hover:bg-[#F5F0EB]/50" data-testid={`user-row-${user.id}`}>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-[#E8B4B8]/20 rounded-full flex items-center justify-center">
-                            <span className="text-[#D4979C]">👤</span>
+                          <div className="w-10 h-10 bg-[#C8929B]/20 rounded-full flex items-center justify-center">
+                            <span className="text-[#B5838D]">👤</span>
                           </div>
                           <span className="font-medium text-[#2C2C2C]">{user.name}</span>
                         </div>
@@ -127,7 +127,7 @@ export default function AdminUsers() {
                       <td className="px-6 py-4">
                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                           user.role === "provider"
-                            ? "bg-[#E8B4B8]/20 text-[#D4979C]"
+                            ? "bg-[#C8929B]/20 text-[#B5838D]"
                             : "bg-[#F5F0EB] text-[#5A5A5A]"
                         }`}>
                           {user.role === "provider" ? "مقدمة خدمة" : "عميلة"}
@@ -138,7 +138,7 @@ export default function AdminUsers() {
                       </td>
                       <td className="px-6 py-4">
                         <button
-                          className="text-[#E8B4B8] hover:text-[#D4979C] text-sm font-medium"
+                          className="text-[#C8929B] hover:text-[#B5838D] text-sm font-medium"
                           data-testid={`view-user-${user.id}`}
                         >
                           عرض التفاصيل
@@ -157,7 +157,7 @@ export default function AdminUsers() {
             )}
 
             {total > 20 && (
-              <div className="flex items-center justify-between px-6 py-4 border-t border-[#E8B4B8]/10">
+              <div className="flex items-center justify-between px-6 py-4 border-t border-[#C8929B]/10">
                 <button
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}

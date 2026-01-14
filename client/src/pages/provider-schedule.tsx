@@ -99,7 +99,7 @@ export default function ProviderSchedule() {
 
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="w-8 h-8 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-8 h-8 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
             </div>
           ) : (
             <div className="space-y-3">
@@ -110,7 +110,7 @@ export default function ProviderSchedule() {
                 return (
                   <div
                     key={day.id}
-                    className={`bg-white rounded-2xl p-4 ${isActive ? "border-2 border-[#E8B4B8]" : ""}`}
+                    className={`bg-white rounded-2xl p-4 ${isActive ? "border-2 border-[#C8929B]" : ""}`}
                     data-testid={`day-${day.id}`}
                   >
                     <div className="flex items-center justify-between">
@@ -125,7 +125,7 @@ export default function ProviderSchedule() {
                             }
                           }}
                           className={`w-12 h-6 rounded-full transition-colors ${
-                            isActive ? "bg-[#E8B4B8]" : "bg-[#E8DDD4]"
+                            isActive ? "bg-[#C8929B]" : "bg-[#E8DDD4]"
                           }`}
                         >
                           <div
@@ -189,7 +189,7 @@ export default function ProviderSchedule() {
                   <select
                     value={formData.startTime}
                     onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     data-testid="select-start-time"
                   >
                     {timeOptions.map((time) => (
@@ -202,7 +202,7 @@ export default function ProviderSchedule() {
                   <select
                     value={formData.endTime}
                     onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     data-testid="select-end-time"
                   >
                     {timeOptions.map((time) => (
@@ -214,7 +214,7 @@ export default function ProviderSchedule() {
 
               <button
                 onClick={handleSaveDay}
-                className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold"
+                className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold"
                 data-testid="button-save"
               >
                 حفظ

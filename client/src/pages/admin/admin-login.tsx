@@ -40,7 +40,7 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F5F0EB] to-[#EDE8E3] flex items-center justify-center p-4" dir="rtl">
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-3xl shadow-xl p-8 border border-[#E8B4B8]/20">
+        <div className="bg-white rounded-3xl shadow-xl p-8 border border-[#C8929B]/20">
           <div className="text-center mb-8">
             <div className="w-24 h-24 rounded-2xl overflow-hidden mx-auto mb-4 shadow-lg">
               <img
@@ -68,7 +68,7 @@ export default function AdminLogin() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] focus:ring-2 focus:ring-[#E8B4B8]/20 outline-none transition bg-[#F5F0EB]"
+                className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] focus:ring-2 focus:ring-[#C8929B]/20 outline-none transition bg-[#F5F0EB]"
                 placeholder="admin@link.sa"
                 required
                 data-testid="input-email"
@@ -83,7 +83,7 @@ export default function AdminLogin() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] focus:ring-2 focus:ring-[#E8B4B8]/20 outline-none transition bg-[#F5F0EB]"
+                className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] focus:ring-2 focus:ring-[#C8929B]/20 outline-none transition bg-[#F5F0EB]"
                 placeholder="••••••••"
                 required
                 data-testid="input-password"
@@ -93,7 +93,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white py-3 rounded-xl font-medium hover:opacity-90 transition disabled:opacity-50 shadow-md"
+              className="w-full bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white py-3 rounded-xl font-medium hover:opacity-90 transition disabled:opacity-50 shadow-md"
               data-testid="button-login"
             >
               {loading ? "جاري الدخول..." : "تسجيل الدخول"}
@@ -103,7 +103,7 @@ export default function AdminLogin() {
           <div className="mt-6 text-center">
             <button
               onClick={() => setLocation("/")}
-              className="text-sm text-[#7A7A7A] hover:text-[#E8B4B8] transition"
+              className="text-sm text-[#7A7A7A] hover:text-[#C8929B] transition"
               data-testid="button-back"
             >
               العودة للتطبيق

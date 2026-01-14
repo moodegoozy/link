@@ -57,7 +57,7 @@ export default function OTP() {
 
         <div className="flex-1 px-6 pt-8">
           <div className="mb-10">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#E8B4B8] to-[#D4979C] flex items-center justify-center shadow-lg shadow-[#E8B4B8]/20 mb-6">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#C8929B] to-[#B5838D] flex items-center justify-center shadow-lg shadow-[#C8929B]/20 mb-6">
               <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
@@ -80,8 +80,8 @@ export default function OTP() {
                 onChange={(e) => handleChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 className={`w-16 h-16 rounded-2xl border-2 text-center text-2xl font-bold text-[#5D4E4E] transition-all focus:outline-none ${
-                  digit ? "border-[#E8B4B8] bg-[#FDF2F4]" : "border-[#E8DDD4] bg-white"
-                } focus:border-[#E8B4B8] focus:shadow-lg focus:shadow-[#E8B4B8]/20`}
+                  digit ? "border-[#C8929B] bg-[#F5E6E8]" : "border-[#E8DDD4] bg-white"
+                } focus:border-[#C8929B] focus:shadow-lg focus:shadow-[#C8929B]/20`}
                 data-testid={`input-otp-${index}`}
               />
             ))}
@@ -90,12 +90,12 @@ export default function OTP() {
           <div className="text-center mb-8">
             {timer > 0 ? (
               <p className="text-[#8B7B7B]">
-                إعادة الإرسال بعد <span className="font-bold text-[#E8B4B8]">{timer}</span> ثانية
+                إعادة الإرسال بعد <span className="font-bold text-[#C8929B]">{timer}</span> ثانية
               </p>
             ) : (
               <button
                 onClick={() => setTimer(60)}
-                className="text-[#E8B4B8] font-semibold hover:underline"
+                className="text-[#C8929B] font-semibold hover:underline"
                 data-testid="button-resend"
               >
                 إعادة إرسال الرمز
@@ -105,7 +105,7 @@ export default function OTP() {
 
           <button
             disabled={otp.some(digit => !digit)}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg shadow-[#E8B4B8]/30 hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg shadow-[#C8929B]/30 hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]"
             data-testid="button-verify"
           >
             تحقق

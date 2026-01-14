@@ -87,14 +87,14 @@ export default function Filters() {
             <h1 className="text-lg font-bold text-[#5D4E4E]">
               الفلاتر
               {activeFiltersCount > 0 && (
-                <span className="mr-2 px-2 py-0.5 bg-[#E8B4B8] text-white text-xs rounded-full">
+                <span className="mr-2 px-2 py-0.5 bg-[#C8929B] text-white text-xs rounded-full">
                   {activeFiltersCount}
                 </span>
               )}
             </h1>
             <button
               onClick={handleReset}
-              className="text-[#E8B4B8] text-sm font-medium"
+              className="text-[#C8929B] text-sm font-medium"
               data-testid="button-reset"
             >
               إعادة تعيين
@@ -112,7 +112,7 @@ export default function Filters() {
                   onClick={() => toggleCategory(cat.id)}
                   className={`p-3 rounded-xl text-sm font-medium transition-all flex items-center gap-2 ${
                     selectedCategories.includes(cat.id)
-                      ? "bg-[#E8B4B8] text-white"
+                      ? "bg-[#C8929B] text-white"
                       : "bg-[#F5F0EB] text-[#8B7B7B]"
                   }`}
                   data-testid={`filter-category-${cat.id}`}
@@ -135,7 +135,7 @@ export default function Filters() {
                       type="number"
                       value={minPrice}
                       onChange={(e) => setMinPrice(Math.max(0, Number(e.target.value)))}
-                      className="w-full px-3 py-3 border-2 border-[#E8DDD4] rounded-xl text-center bg-white focus:border-[#E8B4B8] focus:outline-none"
+                      className="w-full px-3 py-3 border-2 border-[#E8DDD4] rounded-xl text-center bg-white focus:border-[#C8929B] focus:outline-none"
                       min="0"
                       data-testid="input-price-min"
                     />
@@ -149,7 +149,7 @@ export default function Filters() {
                       type="number"
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(Math.max(minPrice, Number(e.target.value)))}
-                      className="w-full px-3 py-3 border-2 border-[#E8DDD4] rounded-xl text-center bg-white focus:border-[#E8B4B8] focus:outline-none"
+                      className="w-full px-3 py-3 border-2 border-[#E8DDD4] rounded-xl text-center bg-white focus:border-[#C8929B] focus:outline-none"
                       min={minPrice}
                       data-testid="input-price-max"
                     />
@@ -172,7 +172,7 @@ export default function Filters() {
                     }}
                     className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                       minPrice === range.min && maxPrice === range.max
-                        ? "bg-[#E8B4B8] text-white"
+                        ? "bg-[#C8929B] text-white"
                         : "bg-white text-[#8B7B7B] border border-[#E8DDD4]"
                     }`}
                     data-testid={`price-range-${range.min}-${range.max}`}
@@ -193,7 +193,7 @@ export default function Filters() {
                   onClick={() => setSelectedSort(option.id)}
                   className={`w-full flex items-center justify-between p-4 rounded-xl transition-all ${
                     selectedSort === option.id
-                      ? "bg-[#FDF2F4] border-2 border-[#E8B4B8]"
+                      ? "bg-[#F5E6E8] border-2 border-[#C8929B]"
                       : "bg-[#F5F0EB] border-2 border-transparent"
                   }`}
                   data-testid={`sort-${option.id}`}
@@ -211,7 +211,7 @@ export default function Filters() {
                     </span>
                   </div>
                   {selectedSort === option.id && (
-                    <div className="w-6 h-6 rounded-full bg-[#E8B4B8] flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-[#C8929B] flex items-center justify-center">
                       <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
@@ -226,7 +226,7 @@ export default function Filters() {
         <div className="p-4 border-t border-[#E8DDD4] bg-white">
           <button
             onClick={handleApply}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-2"
             data-testid="button-apply"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

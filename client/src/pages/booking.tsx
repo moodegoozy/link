@@ -67,12 +67,12 @@ export default function Booking() {
             {[1, 2, 3].map((s) => (
               <div key={s} className="flex-1 flex items-center gap-2">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                  s <= step ? "bg-[#E8B4B8] text-white" : "bg-[#F5F0EB] text-[#A99999]"
+                  s <= step ? "bg-[#C8929B] text-white" : "bg-[#F5F0EB] text-[#A99999]"
                 }`}>
                   {s}
                 </div>
                 {s < 3 && (
-                  <div className={`flex-1 h-1 rounded ${s < step ? "bg-[#E8B4B8]" : "bg-[#E8DDD4]"}`} />
+                  <div className={`flex-1 h-1 rounded ${s < step ? "bg-[#C8929B]" : "bg-[#E8DDD4]"}`} />
                 )}
               </div>
             ))}
@@ -90,15 +90,15 @@ export default function Booking() {
                     onClick={() => setSelectedService(service.id)}
                     className={`w-full p-4 rounded-2xl border-2 transition-all text-right ${
                       selectedService === service.id
-                        ? "border-[#E8B4B8] bg-[#FDF2F4]"
-                        : "border-[#E8DDD4] bg-white hover:border-[#FADDE1]"
+                        ? "border-[#C8929B] bg-[#F5E6E8]"
+                        : "border-[#E8DDD4] bg-white hover:border-[#E8D0D5]"
                     }`}
                     data-testid={`service-${service.id}`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-bold text-[#5D4E4E]">{service.name}</h3>
                       <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                        selectedService === service.id ? "border-[#E8B4B8] bg-[#E8B4B8]" : "border-[#E8DDD4]"
+                        selectedService === service.id ? "border-[#C8929B] bg-[#C8929B]" : "border-[#E8DDD4]"
                       }`}>
                         {selectedService === service.id && (
                           <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
@@ -114,7 +114,7 @@ export default function Booking() {
                         </svg>
                         {service.duration}
                       </span>
-                      <span className="text-[#E8B4B8] font-bold">{service.price} ر.س</span>
+                      <span className="text-[#C8929B] font-bold">{service.price} ر.س</span>
                     </div>
                   </button>
                 ))}
@@ -132,8 +132,8 @@ export default function Booking() {
                     onClick={() => setSelectedDate(item.date)}
                     className={`flex-shrink-0 w-16 py-3 rounded-2xl text-center transition-all ${
                       selectedDate === item.date
-                        ? "bg-gradient-to-b from-[#E8B4B8] to-[#D4979C] text-white"
-                        : "bg-[#F5F0EB] text-[#5D4E4E] hover:bg-[#FADDE1]"
+                        ? "bg-gradient-to-b from-[#C8929B] to-[#B5838D] text-white"
+                        : "bg-[#F5F0EB] text-[#5D4E4E] hover:bg-[#E8D0D5]"
                     }`}
                     data-testid={`date-${item.date}`}
                   >
@@ -151,8 +151,8 @@ export default function Booking() {
                     onClick={() => setSelectedTime(slot)}
                     className={`py-3 rounded-xl text-sm font-medium transition-all ${
                       selectedTime === slot
-                        ? "bg-[#E8B4B8] text-white"
-                        : "bg-[#F5F0EB] text-[#5D4E4E] hover:bg-[#FADDE1]"
+                        ? "bg-[#C8929B] text-white"
+                        : "bg-[#F5F0EB] text-[#5D4E4E] hover:bg-[#E8D0D5]"
                     }`}
                     data-testid={`time-${slot}`}
                   >
@@ -166,9 +166,9 @@ export default function Booking() {
           {step === 3 && (
             <div>
               <h2 className="font-bold text-[#5D4E4E] mb-4">تأكيد الحجز</h2>
-              <div className="bg-[#FDF2F4] rounded-2xl p-4 mb-4">
+              <div className="bg-[#F5E6E8] rounded-2xl p-4 mb-4">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center">
                     <span className="text-2xl font-bold text-white">س</span>
                   </div>
                   <div>
@@ -194,7 +194,7 @@ export default function Booking() {
                   </div>
                   <div className="flex items-center justify-between py-2">
                     <span className="text-[#8B7B7B]">المبلغ</span>
-                    <span className="font-bold text-[#E8B4B8] text-lg">
+                    <span className="font-bold text-[#C8929B] text-lg">
                       {services.find(s => s.id === selectedService)?.price} ر.س
                     </span>
                   </div>
@@ -210,7 +210,7 @@ export default function Booking() {
                       onClick={() => setSelectedPayment(method.id)}
                       className={`w-full p-4 rounded-xl border-2 transition-all text-right flex items-center gap-3 ${
                         selectedPayment === method.id
-                          ? "border-[#E8B4B8] bg-white"
+                          ? "border-[#C8929B] bg-white"
                           : "border-transparent bg-white/50"
                       }`}
                       data-testid={`payment-method-${method.id}`}
@@ -221,7 +221,7 @@ export default function Booking() {
                         <p className="text-xs text-[#8B7B7B]">{method.description}</p>
                       </div>
                       <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                        selectedPayment === method.id ? "border-[#E8B4B8] bg-[#E8B4B8]" : "border-[#E8DDD4]"
+                        selectedPayment === method.id ? "border-[#C8929B] bg-[#C8929B]" : "border-[#E8DDD4]"
                       }`}>
                         {selectedPayment === method.id && (
                           <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
@@ -238,7 +238,7 @@ export default function Booking() {
                 <h4 className="font-medium text-[#5D4E4E] mb-2">ملاحظات إضافية</h4>
                 <textarea
                   placeholder="أضيفي أي ملاحظات أو متطلبات خاصة..."
-                  className="w-full p-3 rounded-xl border border-[#E8DDD4] bg-white resize-none h-24 text-sm placeholder:text-[#A99999] focus:outline-none focus:border-[#E8B4B8]"
+                  className="w-full p-3 rounded-xl border border-[#E8DDD4] bg-white resize-none h-24 text-sm placeholder:text-[#A99999] focus:outline-none focus:border-[#C8929B]"
                   data-testid="input-notes"
                 />
               </div>
@@ -250,7 +250,7 @@ export default function Booking() {
           <button
             onClick={handleNext}
             disabled={!canProceed()}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             data-testid="button-continue"
           >
             {step === 3 ? (selectedPayment === "card" ? "الدفع الآن" : "تأكيد الحجز") : "التالي"}

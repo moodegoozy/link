@@ -32,7 +32,7 @@ export default function Settings() {
               <div className="flex items-center justify-between p-4 border-b border-[#E8DDD4]">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
-                    <svg className="w-5 h-5 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-5 h-5 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                     </svg>
                   </div>
@@ -41,7 +41,7 @@ export default function Settings() {
                 <button
                   onClick={() => setNotifications(!notifications)}
                   className={`w-12 h-7 rounded-full transition-colors ${
-                    notifications ? "bg-[#E8B4B8]" : "bg-[#E8DDD4]"
+                    notifications ? "bg-[#C8929B]" : "bg-[#E8DDD4]"
                   }`}
                   data-testid="toggle-notifications"
                 >
@@ -63,7 +63,7 @@ export default function Settings() {
                 <button
                   onClick={() => setLocationEnabled(!locationEnabled)}
                   className={`w-12 h-7 rounded-full transition-colors ${
-                    locationEnabled ? "bg-[#E8B4B8]" : "bg-[#E8DDD4]"
+                    locationEnabled ? "bg-[#C8929B]" : "bg-[#E8DDD4]"
                   }`}
                   data-testid="toggle-location"
                 >

@@ -76,7 +76,7 @@ export default function ProviderReviews() {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="w-8 h-8 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : (
           <>
@@ -119,7 +119,7 @@ export default function ProviderReviews() {
                       </svg>
                       <div className="flex-1 h-2 bg-[#F5F0EB] rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#E8B4B8] rounded-full"
+                          className="h-full bg-[#C8929B] rounded-full"
                           style={{ width: `${item.percentage}%` }}
                         ></div>
                       </div>
@@ -134,7 +134,7 @@ export default function ProviderReviews() {
               <div className="px-4 mt-4">
                 <button
                   onClick={() => setFilterRating(null)}
-                  className="flex items-center gap-2 text-sm text-[#E8B4B8]"
+                  className="flex items-center gap-2 text-sm text-[#C8929B]"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -161,7 +161,7 @@ export default function ProviderReviews() {
                     data-testid={`review-${review.id}`}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center">
                         <span className="text-white font-bold">{review.client.name.charAt(0)}</span>
                       </div>
                       <div className="flex-1">

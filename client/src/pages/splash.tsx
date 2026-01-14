@@ -31,9 +31,9 @@ export default function Splash() {
 
   return (
     <div className="app-container" data-testid="splash-screen">
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#FDF2F4] via-white to-[#F5F0EB]">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#F5E6E8] via-white to-[#F5F0EB]">
         <div className="flex flex-col items-center fade-in">
-          <div className="w-32 h-32 rounded-[2rem] overflow-hidden shadow-xl shadow-[#E8B4B8]/30 mb-6 float">
+          <div className="w-32 h-32 rounded-[2rem] overflow-hidden shadow-xl shadow-[#C8929B]/30 mb-6 float">
             <img
               src="/logo.png"
               alt="لينك"
@@ -45,9 +45,9 @@ export default function Splash() {
           <p className="text-[#8B7B7B] text-lg">خدماتك بين يديك</p>
           
           <div className="mt-12 flex gap-2">
-            <div className="w-2 h-2 rounded-full bg-[#E8B4B8] pulse-soft" style={{ animationDelay: '0s' }}></div>
-            <div className="w-2 h-2 rounded-full bg-[#E8B4B8] pulse-soft" style={{ animationDelay: '0.2s' }}></div>
-            <div className="w-2 h-2 rounded-full bg-[#E8B4B8] pulse-soft" style={{ animationDelay: '0.4s' }}></div>
+            <div className="w-2 h-2 rounded-full bg-[#C8929B] pulse-soft" style={{ animationDelay: '0s' }}></div>
+            <div className="w-2 h-2 rounded-full bg-[#C8929B] pulse-soft" style={{ animationDelay: '0.2s' }}></div>
+            <div className="w-2 h-2 rounded-full bg-[#C8929B] pulse-soft" style={{ animationDelay: '0.4s' }}></div>
           </div>
         </div>
       </div>

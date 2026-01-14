@@ -63,8 +63,8 @@ export default function AdminPayments() {
                 onClick={() => setPeriod("month")}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
                   period === "month"
-                    ? "bg-[#E8B4B8] text-white"
-                    : "bg-white text-[#5A5A5A] hover:bg-[#E8B4B8]/20"
+                    ? "bg-[#C8929B] text-white"
+                    : "bg-white text-[#5A5A5A] hover:bg-[#C8929B]/20"
                 }`}
                 data-testid="filter-month"
               >
@@ -74,8 +74,8 @@ export default function AdminPayments() {
                 onClick={() => setPeriod("year")}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
                   period === "year"
-                    ? "bg-[#E8B4B8] text-white"
-                    : "bg-white text-[#5A5A5A] hover:bg-[#E8B4B8]/20"
+                    ? "bg-[#C8929B] text-white"
+                    : "bg-white text-[#5A5A5A] hover:bg-[#C8929B]/20"
                 }`}
                 data-testid="filter-year"
               >
@@ -85,8 +85,8 @@ export default function AdminPayments() {
                 onClick={() => setPeriod("all")}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
                   period === "all"
-                    ? "bg-[#E8B4B8] text-white"
-                    : "bg-white text-[#5A5A5A] hover:bg-[#E8B4B8]/20"
+                    ? "bg-[#C8929B] text-white"
+                    : "bg-white text-[#5A5A5A] hover:bg-[#C8929B]/20"
                 }`}
                 data-testid="filter-all"
               >
@@ -97,12 +97,12 @@ export default function AdminPayments() {
 
           {loading ? (
             <div className="flex items-center justify-center h-64">
-              <div className="animate-spin w-8 h-8 border-4 border-[#E8B4B8] border-t-transparent rounded-full"></div>
+              <div className="animate-spin w-8 h-8 border-4 border-[#C8929B] border-t-transparent rounded-full"></div>
             </div>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-paid">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-paid">
                   <div className="flex items-center justify-between mb-4">
                     <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">💵</span>
@@ -117,7 +117,7 @@ export default function AdminPayments() {
                   </p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-pending">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-pending">
                   <div className="flex items-center justify-between mb-4">
                     <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">⏳</span>
@@ -132,9 +132,9 @@ export default function AdminPayments() {
                   </p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-commission">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-commission">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 bg-[#E8B4B8]/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[#C8929B]/20 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">💎</span>
                     </div>
                   </div>
@@ -144,9 +144,9 @@ export default function AdminPayments() {
                   <p className="text-[#7A7A7A] text-sm">عمولة التطبيق (15%)</p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10" data-testid="stat-providers-earnings">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10" data-testid="stat-providers-earnings">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 bg-[#D4979C]/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[#B5838D]/20 rounded-xl flex items-center justify-center">
                       <span className="text-2xl">👩‍💼</span>
                     </div>
                   </div>
@@ -158,14 +158,14 @@ export default function AdminPayments() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10">
                   <h3 className="font-bold text-[#2C2C2C] mb-6">إجراءات سريعة</h3>
                   <div className="space-y-3">
                     <button
                       onClick={() => {
                         window.open(`/api/admin/export/bookings`, "_blank");
                       }}
-                      className="w-full flex items-center gap-3 p-4 bg-[#F5F0EB] rounded-xl hover:bg-[#E8B4B8]/20 transition text-right"
+                      className="w-full flex items-center gap-3 p-4 bg-[#F5F0EB] rounded-xl hover:bg-[#C8929B]/20 transition text-right"
                       data-testid="button-export-bookings"
                     >
                       <span className="text-2xl">📊</span>
@@ -178,7 +178,7 @@ export default function AdminPayments() {
                       onClick={() => {
                         window.open(`/api/admin/export/users`, "_blank");
                       }}
-                      className="w-full flex items-center gap-3 p-4 bg-[#F5F0EB] rounded-xl hover:bg-[#E8B4B8]/20 transition text-right"
+                      className="w-full flex items-center gap-3 p-4 bg-[#F5F0EB] rounded-xl hover:bg-[#C8929B]/20 transition text-right"
                       data-testid="button-export-users"
                     >
                       <span className="text-2xl">👥</span>
@@ -190,7 +190,7 @@ export default function AdminPayments() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8B4B8]/10">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#C8929B]/10">
                   <h3 className="font-bold text-[#2C2C2C] mb-6">Stripe Integration</h3>
                   <div className="space-y-4">
                     <div className="flex items-center justify-between p-4 bg-green-50 rounded-xl">

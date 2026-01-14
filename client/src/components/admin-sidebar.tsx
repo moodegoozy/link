@@ -23,8 +23,8 @@ export default function AdminSidebar({ activePath }: AdminSidebarProps) {
   };
 
   return (
-    <aside className="w-64 bg-gradient-to-b from-[#F5F0EB] to-[#EDE8E3] min-h-screen fixed right-0 top-0 border-l border-[#E8B4B8]/20">
-      <div className="p-6 border-b border-[#E8B4B8]/30">
+    <aside className="w-64 bg-gradient-to-b from-[#F5F0EB] to-[#EDE8E3] min-h-screen fixed right-0 top-0 border-l border-[#C8929B]/20">
+      <div className="p-6 border-b border-[#C8929B]/30">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl overflow-hidden shadow-md">
             <img
@@ -49,8 +49,8 @@ export default function AdminSidebar({ activePath }: AdminSidebarProps) {
               onClick={() => setLocation(item.path)}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition text-right ${
                 isActive
-                  ? "bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white shadow-md"
-                  : "text-[#5A5A5A] hover:bg-[#E8B4B8]/10 hover:text-[#2C2C2C]"
+                  ? "bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white shadow-md"
+                  : "text-[#5A5A5A] hover:bg-[#C8929B]/10 hover:text-[#2C2C2C]"
               }`}
               data-testid={`nav-${item.path.split("/").pop()}`}
             >
@@ -61,7 +61,7 @@ export default function AdminSidebar({ activePath }: AdminSidebarProps) {
         })}
       </nav>
 
-      <div className="absolute bottom-0 right-0 left-0 p-4 border-t border-[#E8B4B8]/30">
+      <div className="absolute bottom-0 right-0 left-0 p-4 border-t border-[#C8929B]/30">
         <button
           onClick={handleLogout}
           className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#5A5A5A] hover:bg-red-50 hover:text-red-500 transition text-right"

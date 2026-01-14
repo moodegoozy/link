@@ -22,7 +22,7 @@ export default function AdminCategories() {
     name: "",
     nameAr: "",
     icon: "",
-    color: "#E8B4B8",
+    color: "#C8929B",
     sortOrder: 0,
   });
 
@@ -78,7 +78,7 @@ export default function AdminCategories() {
 
       setShowModal(false);
       setEditingCategory(null);
-      setFormData({ name: "", nameAr: "", icon: "", color: "#E8B4B8", sortOrder: 0 });
+      setFormData({ name: "", nameAr: "", icon: "", color: "#C8929B", sortOrder: 0 });
       fetchCategories();
     } catch (err) {
       console.error(err);
@@ -123,7 +123,7 @@ export default function AdminCategories() {
       name: category.name,
       nameAr: category.nameAr,
       icon: category.icon || "",
-      color: category.color || "#E8B4B8",
+      color: category.color || "#C8929B",
       sortOrder: category.sortOrder,
     });
     setShowModal(true);
@@ -143,20 +143,20 @@ export default function AdminCategories() {
             <button
               onClick={() => {
                 setEditingCategory(null);
-                setFormData({ name: "", nameAr: "", icon: "", color: "#E8B4B8", sortOrder: 0 });
+                setFormData({ name: "", nameAr: "", icon: "", color: "#C8929B", sortOrder: 0 });
                 setShowModal(true);
               }}
-              className="px-4 py-2 bg-[#E8B4B8] text-white rounded-xl text-sm font-medium hover:bg-[#D4979C] transition flex items-center gap-2"
+              className="px-4 py-2 bg-[#C8929B] text-white rounded-xl text-sm font-medium hover:bg-[#B5838D] transition flex items-center gap-2"
               data-testid="button-add"
             >
               <span>+</span> إضافة تصنيف
             </button>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#C8929B]/10">
             {loading ? (
               <div className="flex items-center justify-center h-64">
-                <div className="animate-spin w-8 h-8 border-4 border-[#E8B4B8] border-t-transparent rounded-full"></div>
+                <div className="animate-spin w-8 h-8 border-4 border-[#C8929B] border-t-transparent rounded-full"></div>
               </div>
             ) : (
               <table className="w-full">
@@ -171,7 +171,7 @@ export default function AdminCategories() {
                     <th className="text-right px-6 py-4 text-sm font-medium text-[#5A5A5A]">الإجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8B4B8]/10">
+                <tbody className="divide-y divide-[#C8929B]/10">
                   {categories.map((category) => (
                     <tr key={category.id} className="hover:bg-[#F5F0EB]/50" data-testid={`category-row-${category.id}`}>
                       <td className="px-6 py-4 text-[#5A5A5A]">{category.sortOrder}</td>
@@ -180,8 +180,8 @@ export default function AdminCategories() {
                       <td className="px-6 py-4 text-[#5A5A5A]">{category.name}</td>
                       <td className="px-6 py-4">
                         <div
-                          className="w-6 h-6 rounded-full border border-[#E8B4B8]/30"
-                          style={{ backgroundColor: category.color || "#E8B4B8" }}
+                          className="w-6 h-6 rounded-full border border-[#C8929B]/30"
+                          style={{ backgroundColor: category.color || "#C8929B" }}
                         />
                       </td>
                       <td className="px-6 py-4">
@@ -201,7 +201,7 @@ export default function AdminCategories() {
                         <div className="flex gap-2">
                           <button
                             onClick={() => openEditModal(category)}
-                            className="text-[#E8B4B8] hover:text-[#D4979C] text-sm"
+                            className="text-[#C8929B] hover:text-[#B5838D] text-sm"
                             data-testid={`edit-${category.id}`}
                           >
                             تعديل
@@ -245,7 +245,7 @@ export default function AdminCategories() {
                   type="text"
                   value={formData.nameAr}
                   onChange={(e) => setFormData({ ...formData, nameAr: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none bg-[#F5F0EB]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none bg-[#F5F0EB]"
                   required
                   data-testid="input-nameAr"
                 />
@@ -258,7 +258,7 @@ export default function AdminCategories() {
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none bg-[#F5F0EB]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none bg-[#F5F0EB]"
                   required
                   data-testid="input-name"
                 />
@@ -271,7 +271,7 @@ export default function AdminCategories() {
                   type="text"
                   value={formData.icon}
                   onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none bg-[#F5F0EB]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none bg-[#F5F0EB]"
                   placeholder="💅"
                   data-testid="input-icon"
                 />
@@ -284,7 +284,7 @@ export default function AdminCategories() {
                   type="color"
                   value={formData.color}
                   onChange={(e) => setFormData({ ...formData, color: e.target.value })}
-                  className="w-full h-12 rounded-xl border border-[#E8B4B8]/30 cursor-pointer"
+                  className="w-full h-12 rounded-xl border border-[#C8929B]/30 cursor-pointer"
                   data-testid="input-color"
                 />
               </div>
@@ -296,14 +296,14 @@ export default function AdminCategories() {
                   type="number"
                   value={formData.sortOrder}
                   onChange={(e) => setFormData({ ...formData, sortOrder: Number(e.target.value) })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none bg-[#F5F0EB]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none bg-[#F5F0EB]"
                   data-testid="input-sortOrder"
                 />
               </div>
               <div className="flex gap-3 mt-6">
                 <button
                   type="submit"
-                  className="flex-1 bg-[#E8B4B8] text-white py-3 rounded-xl font-medium hover:bg-[#D4979C] transition"
+                  className="flex-1 bg-[#C8929B] text-white py-3 rounded-xl font-medium hover:bg-[#B5838D] transition"
                   data-testid="button-save"
                 >
                   حفظ
@@ -311,7 +311,7 @@ export default function AdminCategories() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 bg-[#F5F0EB] text-[#5A5A5A] py-3 rounded-xl font-medium hover:bg-[#E8B4B8]/20 transition"
+                  className="flex-1 bg-[#F5F0EB] text-[#5A5A5A] py-3 rounded-xl font-medium hover:bg-[#C8929B]/20 transition"
                   data-testid="button-cancel"
                 >
                   إلغاء

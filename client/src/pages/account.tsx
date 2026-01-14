@@ -3,7 +3,7 @@ import BottomNav from "@/components/BottomNav";
 
 const menuItems = [
   { id: "bookings", icon: "📅", label: "حجوزاتي", color: "#A8D5BA" },
-  { id: "favorites", icon: "❤️", label: "المفضلة", color: "#E8B4B8" },
+  { id: "favorites", icon: "❤️", label: "المفضلة", color: "#C8929B" },
   { id: "wallet", icon: "💳", label: "المحفظة", color: "#F5D89A" },
   { id: "edit-profile", icon: "✏️", label: "تعديل الملف الشخصي", color: "#A5C8E8" },
   { id: "settings", icon: "⚙️", label: "الإعدادات", color: "#D4A8E8" },
@@ -15,7 +15,7 @@ function SwitchToProviderCard({ onSwitch }: { onSwitch: () => void }) {
   return (
     <button
       onClick={onSwitch}
-      className="w-full bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] rounded-2xl p-4 flex items-center gap-4 mb-4 shadow-lg"
+      className="w-full bg-gradient-to-l from-[#C8929B] to-[#B5838D] rounded-2xl p-4 flex items-center gap-4 mb-4 shadow-lg"
       data-testid="button-switch-to-provider"
     >
       <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
@@ -40,9 +40,9 @@ export default function Account() {
   return (
     <div className="app-container" data-testid="account-screen">
       <div className="min-h-screen bg-[#F5F0EB] pb-24">
-        <div className="bg-gradient-to-b from-[#FDF2F4] to-white px-4 pt-12 pb-8">
+        <div className="bg-gradient-to-b from-[#F5E6E8] to-white px-4 pt-12 pb-8">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center shadow-lg">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center shadow-lg">
               <span className="text-3xl font-bold text-white">ن</span>
             </div>
             <div className="flex-1">
@@ -70,7 +70,7 @@ export default function Account() {
               <p className="text-xs text-[#8B7B7B]">المفضلة</p>
             </div>
             <div className="bg-white rounded-2xl p-3 text-center shadow-sm">
-              <p className="text-lg font-bold text-[#E8B4B8]">250 ر.س</p>
+              <p className="text-lg font-bold text-[#C8929B]">250 ر.س</p>
               <p className="text-xs text-[#8B7B7B]">المحفظة</p>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function Account() {
               <button
                 key={item.id}
                 onClick={() => setLocation(`/${item.id}`)}
-                className={`w-full flex items-center gap-4 p-4 text-right hover:bg-[#FDF2F4] transition-colors ${
+                className={`w-full flex items-center gap-4 p-4 text-right hover:bg-[#F5E6E8] transition-colors ${
                   i < menuItems.length - 1 ? "border-b border-[#E8DDD4]" : ""
                 }`}
                 data-testid={`menu-${item.id}`}
@@ -105,7 +105,7 @@ export default function Account() {
 
           <button
             onClick={() => setLocation("/")}
-            className="w-full mt-4 py-4 rounded-2xl border-2 border-[#E8B4B8] text-[#E8B4B8] font-semibold"
+            className="w-full mt-4 py-4 rounded-2xl border-2 border-[#C8929B] text-[#C8929B] font-semibold"
             data-testid="button-logout"
           >
             تسجيل الخروج

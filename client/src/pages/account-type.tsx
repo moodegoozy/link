@@ -35,12 +35,12 @@ export default function AccountType() {
           <div className="space-y-4">
             <button
               onClick={handleSelectClient}
-              className="w-full p-6 rounded-2xl border-2 border-[#E8DDD4] bg-white hover:border-[#E8B4B8] hover:bg-[#FDF2F4] transition-all group text-right"
+              className="w-full p-6 rounded-2xl border-2 border-[#E8DDD4] bg-white hover:border-[#C8929B] hover:bg-[#F5E6E8] transition-all group text-right"
               data-testid="button-client"
             >
               <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FDF2F4] to-[#FADDE1] flex items-center justify-center group-hover:from-[#E8B4B8] group-hover:to-[#D4979C] transition-all">
-                  <svg className="w-8 h-8 text-[#E8B4B8] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#F5E6E8] to-[#E8D0D5] flex items-center justify-center group-hover:from-[#C8929B] group-hover:to-[#B5838D] transition-all">
+                  <svg className="w-8 h-8 text-[#C8929B] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                 </div>
@@ -50,7 +50,7 @@ export default function AccountType() {
                     ابحثي عن خدمات نسائية واحجزي مواعيدك بسهولة
                   </p>
                 </div>
-                <svg className="w-5 h-5 text-[#A99999] group-hover:text-[#E8B4B8] transition-colors mt-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-[#A99999] group-hover:text-[#C8929B] transition-colors mt-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </div>
@@ -58,12 +58,12 @@ export default function AccountType() {
 
             <button
               onClick={handleSelectProvider}
-              className="w-full p-6 rounded-2xl border-2 border-[#E8DDD4] bg-white hover:border-[#E8B4B8] hover:bg-[#FDF2F4] transition-all group text-right"
+              className="w-full p-6 rounded-2xl border-2 border-[#E8DDD4] bg-white hover:border-[#C8929B] hover:bg-[#F5E6E8] transition-all group text-right"
               data-testid="button-provider"
             >
               <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FDF2F4] to-[#FADDE1] flex items-center justify-center group-hover:from-[#E8B4B8] group-hover:to-[#D4979C] transition-all">
-                  <svg className="w-8 h-8 text-[#E8B4B8] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#F5E6E8] to-[#E8D0D5] flex items-center justify-center group-hover:from-[#C8929B] group-hover:to-[#B5838D] transition-all">
+                  <svg className="w-8 h-8 text-[#C8929B] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
@@ -73,7 +73,7 @@ export default function AccountType() {
                     قدمي خدماتك واستقبلي حجوزات العميلات
                   </p>
                 </div>
-                <svg className="w-5 h-5 text-[#A99999] group-hover:text-[#E8B4B8] transition-colors mt-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-[#A99999] group-hover:text-[#C8929B] transition-colors mt-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </div>

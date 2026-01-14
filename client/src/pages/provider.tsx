@@ -45,7 +45,7 @@ export default function Provider() {
     <div className="app-container" data-testid="provider-screen">
       <div className="min-h-screen bg-white">
         <div className="relative">
-          <div className="h-56 bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8]"></div>
+          <div className="h-56 bg-gradient-to-br from-[#E8D0D5] to-[#C8929B]"></div>
           <div className="absolute top-4 right-4 left-4 flex justify-between">
             <button
               onClick={() => setLocation("/home")}
@@ -63,7 +63,7 @@ export default function Provider() {
                 </svg>
               </button>
               <button className="w-10 h-10 rounded-xl bg-white/90 backdrop-blur flex items-center justify-center">
-                <svg className="w-5 h-5 text-[#E8B4B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-[#C8929B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </button>
@@ -83,7 +83,7 @@ export default function Provider() {
               <h1 className="text-xl font-bold text-[#5D4E4E]">{provider.name}</h1>
               <p className="text-sm text-[#8B7B7B]">{provider.specialty}</p>
             </div>
-            <div className="flex items-center gap-1 bg-[#FDF2F4] px-3 py-1.5 rounded-xl">
+            <div className="flex items-center gap-1 bg-[#F5E6E8] px-3 py-1.5 rounded-xl">
               <span className="font-bold text-[#5D4E4E]">{provider.rating}</span>
               <svg className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -126,7 +126,7 @@ export default function Provider() {
             </button>
             <button
               onClick={() => setLocation(`/booking/${provider.id}`)}
-              className="flex-1 py-3 rounded-xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold flex items-center justify-center gap-2"
+              className="flex-1 py-3 rounded-xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold flex items-center justify-center gap-2"
               data-testid="button-book"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -159,12 +159,12 @@ export default function Provider() {
                 <button
                   key={service.id}
                   onClick={() => setLocation(`/booking/${provider.id}?service=${service.id}`)}
-                  className="w-full bg-[#F5F0EB] rounded-2xl p-4 text-right hover:bg-[#FADDE1]/30 transition-colors"
+                  className="w-full bg-[#F5F0EB] rounded-2xl p-4 text-right hover:bg-[#E8D0D5]/30 transition-colors"
                   data-testid={`service-${service.id}`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-bold text-[#5D4E4E]">{service.name}</h3>
-                    <span className="text-[#E8B4B8] font-bold">{service.price} ر.س</span>
+                    <span className="text-[#C8929B] font-bold">{service.price} ر.س</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-[#8B7B7B]">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -197,7 +197,7 @@ export default function Provider() {
               {[1, 2, 3].map((i) => (
                 <div key={i} className="bg-[#F5F0EB] rounded-2xl p-4">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8]" />
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#E8D0D5] to-[#C8929B]" />
                     <div>
                       <h4 className="font-medium text-[#5D4E4E]">عميلة {i}</h4>
                       <div className="flex gap-0.5">
@@ -215,7 +215,7 @@ export default function Provider() {
               ))}
               <button
                 onClick={() => setLocation(`/reviews/${provider.id}`)}
-                className="w-full py-3 text-[#E8B4B8] font-medium"
+                className="w-full py-3 text-[#C8929B] font-medium"
                 data-testid="button-all-reviews"
               >
                 عرض جميع التقييمات
@@ -231,7 +231,7 @@ export default function Provider() {
                 className="w-full bg-[#F5F0EB] rounded-2xl p-4 flex items-center gap-3"
                 data-testid="button-calendar"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#E8B4B8] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#C8929B] flex items-center justify-center">
                   <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>

@@ -107,7 +107,7 @@ export default function AdminProviders() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#C8929B]/10">
             <div className="flex gap-4 flex-wrap">
               <div className="flex-1 min-w-[200px]">
                 <input
@@ -115,14 +115,14 @@ export default function AdminProviders() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="البحث بالاسم أو المدينة..."
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none bg-[#F5F0EB]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none bg-[#F5F0EB]"
                   data-testid="input-search"
                 />
               </div>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-4 py-3 rounded-xl border border-[#E8B4B8]/30 focus:border-[#E8B4B8] outline-none min-w-[150px] bg-[#F5F0EB]"
+                className="px-4 py-3 rounded-xl border border-[#C8929B]/30 focus:border-[#C8929B] outline-none min-w-[150px] bg-[#F5F0EB]"
                 data-testid="select-status"
               >
                 <option value="">جميع الحالات</option>
@@ -133,10 +133,10 @@ export default function AdminProviders() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#E8B4B8]/10">
+          <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#C8929B]/10">
             {loading ? (
               <div className="flex items-center justify-center h-64">
-                <div className="animate-spin w-8 h-8 border-4 border-[#E8B4B8] border-t-transparent rounded-full"></div>
+                <div className="animate-spin w-8 h-8 border-4 border-[#C8929B] border-t-transparent rounded-full"></div>
               </div>
             ) : (
               <table className="w-full">
@@ -151,7 +151,7 @@ export default function AdminProviders() {
                     <th className="text-right px-6 py-4 text-sm font-medium text-[#5A5A5A]">الإجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8B4B8]/10">
+                <tbody className="divide-y divide-[#C8929B]/10">
                   {providers.map((provider) => (
                     <tr key={provider.id} className="hover:bg-[#F5F0EB]/50" data-testid={`provider-row-${provider.id}`}>
                       <td className="px-6 py-4">
@@ -197,7 +197,7 @@ export default function AdminProviders() {
                           {provider.status === "approved" && !provider.verified && (
                             <button
                               onClick={() => updateProviderStatus(provider.id, "approved", true)}
-                              className="px-3 py-1 bg-[#E8B4B8]/20 text-[#D4979C] rounded-lg text-sm hover:bg-[#E8B4B8]/30"
+                              className="px-3 py-1 bg-[#C8929B]/20 text-[#B5838D] rounded-lg text-sm hover:bg-[#C8929B]/30"
                               data-testid={`verify-${provider.id}`}
                             >
                               توثيق

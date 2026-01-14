@@ -73,7 +73,7 @@ export default function ProviderDashboard() {
     return (
       <div className="app-container">
         <div className="min-h-screen bg-[#F5F0EB] flex items-center justify-center">
-          <div className="w-10 h-10 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-10 h-10 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
         </div>
       </div>
     );
@@ -82,7 +82,7 @@ export default function ProviderDashboard() {
   return (
     <div className="app-container" data-testid="provider-dashboard-screen">
       <div className="min-h-screen bg-[#F5F0EB]">
-        <div className="bg-gradient-to-bl from-[#E8B4B8] to-[#D4979C] px-4 pt-12 pb-8 rounded-b-3xl">
+        <div className="bg-gradient-to-bl from-[#C8929B] to-[#B5838D] px-4 pt-12 pb-8 rounded-b-3xl">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/20">
@@ -139,7 +139,7 @@ export default function ProviderDashboard() {
         <div className="px-4 -mt-4">
           <div className="bg-white rounded-2xl p-4 shadow-sm grid grid-cols-3 gap-4">
             <div className="text-center">
-              <p className="text-2xl font-bold text-[#E8B4B8]">{stats.pending}</p>
+              <p className="text-2xl font-bold text-[#C8929B]">{stats.pending}</p>
               <p className="text-xs text-[#8B7B7B]">بانتظار التأكيد</p>
             </div>
             <div className="text-center border-x border-[#E8DDD4]">
@@ -166,7 +166,7 @@ export default function ProviderDashboard() {
                 <span className="text-3xl block mb-2">{item.icon}</span>
                 <span className="font-medium text-[#5D4E4E]">{item.label}</span>
                 {item.count !== undefined && item.count > 0 && (
-                  <span className="absolute top-3 left-3 w-6 h-6 bg-[#E8B4B8] text-white text-xs rounded-full flex items-center justify-center">
+                  <span className="absolute top-3 left-3 w-6 h-6 bg-[#C8929B] text-white text-xs rounded-full flex items-center justify-center">
                     {item.count}
                   </span>
                 )}
@@ -178,7 +178,7 @@ export default function ProviderDashboard() {
         <div className="p-4">
           <button
             onClick={() => setLocation("/provider-subscription")}
-            className="w-full bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] rounded-2xl p-4 flex items-center justify-between"
+            className="w-full bg-gradient-to-l from-[#C8929B] to-[#B5838D] rounded-2xl p-4 flex items-center justify-between"
             data-testid="button-subscription"
           >
             <div className="flex items-center gap-3">
@@ -195,7 +195,7 @@ export default function ProviderDashboard() {
         </div>
 
         <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#E8DDD4] px-6 py-3 flex justify-around max-w-md mx-auto">
-          <button className="flex flex-col items-center text-[#E8B4B8]" data-testid="nav-home">
+          <button className="flex flex-col items-center text-[#C8929B]" data-testid="nav-home">
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
             </svg>

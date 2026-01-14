@@ -37,7 +37,7 @@ export default function Payment() {
         </div>
 
         <div className="flex-1 p-4">
-          <div className="bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] rounded-2xl p-4 mb-6 text-white">
+          <div className="bg-gradient-to-l from-[#C8929B] to-[#B5838D] rounded-2xl p-4 mb-6 text-white">
             <p className="text-sm opacity-80 mb-1">المبلغ المطلوب</p>
             <p className="text-3xl font-bold">300.00 ر.س</p>
           </div>
@@ -50,7 +50,7 @@ export default function Payment() {
                 onClick={() => setSelectedMethod(method.id)}
                 className={`p-4 rounded-2xl border-2 transition-all ${
                   selectedMethod === method.id
-                    ? "border-[#E8B4B8] bg-[#FDF2F4]"
+                    ? "border-[#C8929B] bg-[#F5E6E8]"
                     : "border-[#E8DDD4] bg-white"
                 }`}
                 data-testid={`payment-${method.id}`}
@@ -70,7 +70,7 @@ export default function Payment() {
                   value={cardNumber}
                   onChange={(e) => setCardNumber(e.target.value.replace(/\D/g, "").slice(0, 16))}
                   placeholder="0000 0000 0000 0000"
-                  className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] placeholder:text-[#A99999] focus:outline-none focus:border-[#E8B4B8]"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] placeholder:text-[#A99999] focus:outline-none focus:border-[#C8929B]"
                   dir="ltr"
                   data-testid="input-card"
                 />
@@ -83,7 +83,7 @@ export default function Payment() {
                     value={expiry}
                     onChange={(e) => setExpiry(e.target.value)}
                     placeholder="MM/YY"
-                    className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] placeholder:text-[#A99999] focus:outline-none focus:border-[#E8B4B8]"
+                    className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] placeholder:text-[#A99999] focus:outline-none focus:border-[#C8929B]"
                     dir="ltr"
                     data-testid="input-expiry"
                   />
@@ -95,7 +95,7 @@ export default function Payment() {
                     value={cvv}
                     onChange={(e) => setCvv(e.target.value.replace(/\D/g, "").slice(0, 4))}
                     placeholder="***"
-                    className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] placeholder:text-[#A99999] focus:outline-none focus:border-[#E8B4B8]"
+                    className="w-full px-4 py-3 rounded-xl border-2 border-[#E8DDD4] text-[#5D4E4E] placeholder:text-[#A99999] focus:outline-none focus:border-[#C8929B]"
                     dir="ltr"
                     data-testid="input-cvv"
                   />
@@ -108,7 +108,7 @@ export default function Payment() {
         <div className="p-4 border-t border-[#E8DDD4]">
           <button
             onClick={handlePayment}
-            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg"
+            className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg"
             data-testid="button-pay"
           >
             ادفعي 300.00 ر.س

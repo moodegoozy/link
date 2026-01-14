@@ -107,7 +107,7 @@ export default function ProviderProfile() {
     return (
       <div className="app-container">
         <div className="min-h-screen bg-[#F5F0EB] flex items-center justify-center">
-          <div className="w-10 h-10 border-3 border-[#E8B4B8] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-10 h-10 border-3 border-[#C8929B] border-t-transparent rounded-full animate-spin"></div>
         </div>
       </div>
     );
@@ -133,7 +133,7 @@ export default function ProviderProfile() {
             {!editing && (
               <button
                 onClick={() => setEditing(true)}
-                className="text-[#E8B4B8] font-medium"
+                className="text-[#C8929B] font-medium"
                 data-testid="button-edit"
               >
                 تعديل
@@ -145,7 +145,7 @@ export default function ProviderProfile() {
         <div className="p-4">
           <div className="bg-white rounded-2xl p-6 mb-4">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#FADDE1] to-[#E8B4B8] flex items-center justify-center overflow-hidden">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#E8D0D5] to-[#C8929B] flex items-center justify-center overflow-hidden">
                 {provider?.imageUrl ? (
                   <img src={provider.imageUrl} alt={provider.businessName} className="w-full h-full object-cover" />
                 ) : (
@@ -156,7 +156,7 @@ export default function ProviderProfile() {
                 <div className="flex items-center gap-2">
                   <h2 className="text-lg font-bold text-[#5D4E4E]">{provider?.businessName}</h2>
                   {provider?.verified && (
-                    <svg className="w-5 h-5 text-[#E8B4B8]" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="w-5 h-5 text-[#C8929B]" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
                   )}
@@ -182,7 +182,7 @@ export default function ProviderProfile() {
                     type="text"
                     value={formData.businessName}
                     onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     data-testid="input-business-name"
                   />
                 </div>
@@ -192,7 +192,7 @@ export default function ProviderProfile() {
                   <textarea
                     value={formData.bio}
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none resize-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none resize-none"
                     rows={3}
                     data-testid="input-bio"
                   />
@@ -204,7 +204,7 @@ export default function ProviderProfile() {
                     type="number"
                     value={formData.experience}
                     onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     data-testid="input-experience"
                   />
                 </div>
@@ -214,7 +214,7 @@ export default function ProviderProfile() {
                   <select
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     data-testid="select-city"
                   >
                     {cities.map((city) => (
@@ -229,7 +229,7 @@ export default function ProviderProfile() {
                     type="text"
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#E8B4B8] focus:outline-none"
+                    className="w-full px-4 py-3 border border-[#E8DDD4] rounded-xl focus:border-[#C8929B] focus:outline-none"
                     data-testid="input-location"
                   />
                 </div>
@@ -244,7 +244,7 @@ export default function ProviderProfile() {
                   </button>
                   <button
                     onClick={handleSave}
-                    className="flex-1 py-3 rounded-xl bg-[#E8B4B8] text-white font-medium"
+                    className="flex-1 py-3 rounded-xl bg-[#C8929B] text-white font-medium"
                     data-testid="button-save"
                   >
                     حفظ

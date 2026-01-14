@@ -32,7 +32,7 @@ export default function Login() {
 
         <div className="flex-1 px-6 pt-8">
           <div className="mb-8">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg shadow-[#E8B4B8]/20 mb-6">
+            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg shadow-[#C8929B]/20 mb-6">
               <img src="/logo.png" alt="لينك" className="w-full h-full object-cover" />
             </div>
             
@@ -53,7 +53,7 @@ export default function Login() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 9))}
                   placeholder="5XXXXXXXX"
-                  className="flex-1 h-14 px-4 rounded-xl border-2 border-[#E8DDD4] bg-white text-[#5D4E4E] text-lg font-medium placeholder:text-[#A99999] focus:outline-none focus:border-[#E8B4B8] transition-colors"
+                  className="flex-1 h-14 px-4 rounded-xl border-2 border-[#E8DDD4] bg-white text-[#5D4E4E] text-lg font-medium placeholder:text-[#A99999] focus:outline-none focus:border-[#C8929B] transition-colors"
                   dir="ltr"
                   data-testid="input-phone"
                 />
@@ -63,7 +63,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={phone.length < 9}
-              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg shadow-[#E8B4B8]/30 hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]"
+              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#C8929B] to-[#B5838D] text-white font-semibold text-lg shadow-lg shadow-[#C8929B]/30 hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]"
               data-testid="button-submit"
             >
               إرسال رمز التحقق
@@ -72,9 +72,9 @@ export default function Login() {
 
           <p className="mt-6 text-center text-sm text-[#8B7B7B]">
             بالمتابعة، أنتِ توافقين على{" "}
-            <button className="text-[#E8B4B8] font-medium" data-testid="link-terms">شروط الاستخدام</button>
+            <button className="text-[#C8929B] font-medium" data-testid="link-terms">شروط الاستخدام</button>
             {" "}و{" "}
-            <button className="text-[#E8B4B8] font-medium" data-testid="link-privacy">سياسة الخصوصية</button>
+            <button className="text-[#C8929B] font-medium" data-testid="link-privacy">سياسة الخصوصية</button>
           </p>
         </div>
 
