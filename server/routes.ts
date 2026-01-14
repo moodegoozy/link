@@ -459,6 +459,34 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/stripe/provider-subscription-price", async (req, res) => {
+    try {
+      const products = await stripeStorage.listProductsWithPrices();
+      const providerProduct = (products as any[]).find(
+        (p: any) => p.product_metadata?.type === 'provider_subscription'
+      );
+      
+      if (providerProduct) {
+        res.json({
+          productId: providerProduct.product_id,
+          priceId: providerProduct.price_id,
+          amount: providerProduct.unit_amount,
+          currency: providerProduct.currency,
+          trialDays: parseInt(providerProduct.product_metadata?.trial_days || '90'),
+        });
+      } else {
+        res.json({
+          priceId: 'provider_monthly',
+          amount: 4900,
+          currency: 'sar',
+          trialDays: 90,
+        });
+      }
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
   app.get("/api/stripe/products-with-prices", async (req, res) => {
     try {
       const rows = await stripeStorage.listProductsWithPrices();
@@ -541,7 +569,7 @@ export async function registerRoutes(
 
   app.post("/api/stripe/subscription-checkout", requireAuth, async (req: any, res) => {
     try {
-      const { priceId } = req.body;
+      const { priceId, trialDays } = req.body;
       const stripe = await getUncachableStripeClient();
 
       const user = await storage.getUser(req.userId);
@@ -565,17 +593,26 @@ export async function registerRoutes(
         ? `https://${replitDomains.split(',')[0]}`
         : `${req.protocol}://${req.get('host')}`;
       
-      const session = await stripe.checkout.sessions.create({
+      const sessionParams: any = {
         customer: customerId,
         payment_method_types: ['card'],
         line_items: [{ price: priceId, quantity: 1 }],
         mode: 'subscription',
-        success_url: `${baseUrl}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${baseUrl}/payment/cancel`,
+        success_url: `${baseUrl}/provider-register-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseUrl}/provider-subscription`,
         metadata: {
           userId: user.id,
+          type: 'provider_subscription',
         },
-      });
+      };
+
+      if (trialDays && trialDays > 0) {
+        sessionParams.subscription_data = {
+          trial_period_days: trialDays,
+        };
+      }
+      
+      const session = await stripe.checkout.sessions.create(sessionParams);
 
       res.json({ url: session.url });
     } catch (error: any) {

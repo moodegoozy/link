@@ -174,7 +174,7 @@ export const stripe = {
       method: "POST",
       body: JSON.stringify(data),
     }),
-  createSubscriptionCheckout: (data: { priceId: string }) =>
+  createSubscriptionCheckout: (data: { priceId: string; trialDays?: number }) =>
     fetchAPI("/stripe/subscription-checkout", {
       method: "POST",
       body: JSON.stringify(data),

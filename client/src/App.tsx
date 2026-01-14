@@ -31,6 +31,7 @@ import Notifications from "@/pages/notifications";
 import JoinProvider from "@/pages/join-provider";
 import ProviderRegister from "@/pages/provider-register";
 import ProviderRegisterSuccess from "@/pages/provider-register-success";
+import ProviderSubscription from "@/pages/provider-subscription";
 import Account from "@/pages/account";
 import EditProfile from "@/pages/edit-profile";
 import Settings from "@/pages/settings";
@@ -67,6 +68,7 @@ function Router() {
       <Route path="/join-provider" component={JoinProvider} />
       <Route path="/provider-register" component={ProviderRegister} />
       <Route path="/provider-register-success" component={ProviderRegisterSuccess} />
+      <Route path="/provider-subscription" component={ProviderSubscription} />
       <Route path="/account" component={Account} />
       <Route path="/edit-profile" component={EditProfile} />
       <Route path="/settings" component={Settings} />
