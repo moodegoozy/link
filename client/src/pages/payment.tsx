@@ -2,10 +2,9 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 
 const paymentMethods = [
-  { id: "card", name: "بطاقة ائتمانية", icon: "💳" },
-  { id: "apple", name: "Apple Pay", icon: "🍎" },
-  { id: "stc", name: "STC Pay", icon: "📱" },
-  { id: "mada", name: "مدى", icon: "🏦" },
+  { id: "card", name: "بطاقة ائتمانية", icon: "💳", description: "Visa, Mastercard" },
+  { id: "apple", name: "Apple Pay", icon: "🍎", description: "الدفع بأبل" },
+  { id: "mada", name: "مدى", icon: "🏦", description: "بطاقات مدى المحلية" },
 ];
 
 export default function Payment() {

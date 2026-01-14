@@ -7,6 +7,8 @@ import { z } from "zod";
 export const userRoleEnum = pgEnum("user_role", ["client", "provider"]);
 export const bookingStatusEnum = pgEnum("booking_status", ["pending", "confirmed", "completed", "cancelled"]);
 export const providerStatusEnum = pgEnum("provider_status", ["pending", "approved", "rejected"]);
+export const paymentMethodEnum = pgEnum("payment_method", ["cash", "card"]);
+export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "refunded"]);
 
 // Users table
 export const users = pgTable("users", {
@@ -66,6 +68,8 @@ export const bookings = pgTable("bookings", {
   serviceId: varchar("service_id").notNull().references(() => services.id),
   date: timestamp("date").notNull(),
   status: bookingStatusEnum("status").default("pending"),
+  paymentMethod: paymentMethodEnum("payment_method").default("cash"),
+  paymentStatus: paymentStatusEnum("payment_status").default("pending"),
   totalPrice: decimal("total_price", { precision: 10, scale: 2 }).notNull(),
   notes: text("notes"),
   createdAt: timestamp("created_at").defaultNow().notNull(),

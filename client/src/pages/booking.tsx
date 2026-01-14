@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 
+const paymentMethods = [
+  { id: "cash", name: "الدفع عند الخدمة (كاش)", icon: "💵", description: "ادفعي نقداً عند مقدمة الخدمة" },
+  { id: "card", name: "بطاقة ائتمانية", icon: "💳", description: "الدفع المسبق بالبطاقة" },
+];
+
 const services = [
   { id: 1, name: "مكياج عرايس", price: 500, duration: "2-3 ساعات" },
   { id: 2, name: "مكياج سهرات", price: 300, duration: "1-2 ساعة" },
@@ -15,6 +20,7 @@ export default function Booking() {
   const [selectedService, setSelectedService] = useState<number | null>(null);
   const [selectedDate, setSelectedDate] = useState<number | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [selectedPayment, setSelectedPayment] = useState<string>("cash");
   const [, setLocation] = useLocation();
 
   const dates = Array.from({ length: 7 }, (_, i) => ({
@@ -26,7 +32,11 @@ export default function Booking() {
     if (step < 3) {
       setStep(step + 1);
     } else {
-      setLocation("/booking-confirmation");
+      if (selectedPayment === "card") {
+        setLocation("/payment");
+      } else {
+        setLocation("/booking-confirmation");
+      }
     }
   };
 
@@ -191,6 +201,39 @@ export default function Booking() {
                 </div>
               </div>
 
+              <div className="bg-[#F5F0EB] rounded-2xl p-4 mb-4">
+                <h4 className="font-medium text-[#5D4E4E] mb-3">طريقة الدفع</h4>
+                <div className="space-y-3">
+                  {paymentMethods.map((method) => (
+                    <button
+                      key={method.id}
+                      onClick={() => setSelectedPayment(method.id)}
+                      className={`w-full p-4 rounded-xl border-2 transition-all text-right flex items-center gap-3 ${
+                        selectedPayment === method.id
+                          ? "border-[#E8B4B8] bg-white"
+                          : "border-transparent bg-white/50"
+                      }`}
+                      data-testid={`payment-method-${method.id}`}
+                    >
+                      <span className="text-2xl">{method.icon}</span>
+                      <div className="flex-1">
+                        <p className="font-medium text-[#5D4E4E]">{method.name}</p>
+                        <p className="text-xs text-[#8B7B7B]">{method.description}</p>
+                      </div>
+                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                        selectedPayment === method.id ? "border-[#E8B4B8] bg-[#E8B4B8]" : "border-[#E8DDD4]"
+                      }`}>
+                        {selectedPayment === method.id && (
+                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="bg-[#F5F0EB] rounded-2xl p-4">
                 <h4 className="font-medium text-[#5D4E4E] mb-2">ملاحظات إضافية</h4>
                 <textarea
@@ -210,7 +253,7 @@ export default function Booking() {
             className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             data-testid="button-continue"
           >
-            {step === 3 ? "تأكيد الحجز" : "التالي"}
+            {step === 3 ? (selectedPayment === "card" ? "الدفع الآن" : "تأكيد الحجز") : "التالي"}
           </button>
         </div>
       </div>
