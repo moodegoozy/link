@@ -1,16 +1,442 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertUserSchema, insertProviderSchema, insertServiceSchema, insertBookingSchema, insertReviewSchema, insertFavoriteSchema, insertMessageSchema } from "@shared/schema";
+import bcrypt from "bcryptjs";
+import { WebSocketServer, WebSocket } from "ws";
+
+// Simple session middleware
+const sessions = new Map<string, { userId: string; role: string }>();
+
+function generateSessionId() {
+  return Math.random().toString(36).substring(2) + Date.now().toString(36);
+}
+
+// Authentication middleware
+function requireAuth(req: any, res: any, next: any) {
+  const sessionId = req.headers.authorization?.replace("Bearer ", "");
+  const session = sessionId ? sessions.get(sessionId) : null;
+
+  if (!session) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+
+  req.userId = session.userId;
+  req.userRole = session.role;
+  next();
+}
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  
+  // WebSocket setup for chat
+  const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
+  const clients = new Map<string, WebSocket>();
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  wss.on("connection", (ws: WebSocket, req: any) => {
+    const sessionId = new URL(req.url!, `http://${req.headers.host}`).searchParams.get("session");
+    const session = sessionId ? sessions.get(sessionId) : null;
+
+    if (!session) {
+      ws.close();
+      return;
+    }
+
+    clients.set(session.userId, ws);
+
+    ws.on("close", () => {
+      clients.delete(session.userId);
+    });
+  });
+
+  // Auth routes
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const data = insertUserSchema.parse(req.body);
+      
+      const existing = await storage.getUserByPhone(data.phone);
+      if (existing) {
+        return res.status(400).json({ error: "رقم الهاتف مسجل مسبقاً" });
+      }
+
+      const hashedPassword = await bcrypt.hash(data.password, 10);
+      const user = await storage.createUser({
+        ...data,
+        password: hashedPassword,
+      });
+
+      const sessionId = generateSessionId();
+      sessions.set(sessionId, { userId: user.id, role: user.role });
+
+      res.json({ 
+        user: { id: user.id, name: user.name, phone: user.phone, role: user.role },
+        sessionId 
+      });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { phone, password } = req.body;
+      
+      const user = await storage.getUserByPhone(phone);
+      if (!user) {
+        return res.status(401).json({ error: "رقم الهاتف أو كلمة المرور غير صحيحة" });
+      }
+
+      const valid = await bcrypt.compare(password, user.password);
+      if (!valid) {
+        return res.status(401).json({ error: "رقم الهاتف أو كلمة المرور غير صحيحة" });
+      }
+
+      const sessionId = generateSessionId();
+      sessions.set(sessionId, { userId: user.id, role: user.role });
+
+      res.json({ 
+        user: { id: user.id, name: user.name, phone: user.phone, role: user.role },
+        sessionId 
+      });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/auth/logout", requireAuth, (req: any, res) => {
+    const sessionId = req.headers.authorization?.replace("Bearer ", "");
+    if (sessionId) {
+      sessions.delete(sessionId);
+    }
+    res.json({ success: true });
+  });
+
+  app.get("/api/auth/me", requireAuth, async (req: any, res) => {
+    try {
+      const user = await storage.getUser(req.userId);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      res.json({ id: user.id, name: user.name, phone: user.phone, role: user.role });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Provider routes
+  app.get("/api/providers", async (req, res) => {
+    try {
+      const category = req.query.category as string | undefined;
+      const city = req.query.city as string | undefined;
+      const providers = await storage.getProviders({ category, city });
+      res.json(providers);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/providers/:id", async (req, res) => {
+    try {
+      const provider = await storage.getProvider(req.params.id);
+      if (!provider) {
+        return res.status(404).json({ error: "Provider not found" });
+      }
+      res.json(provider);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/providers", requireAuth, async (req: any, res) => {
+    try {
+      const data = insertProviderSchema.parse(req.body);
+      const provider = await storage.createProvider({
+        ...data,
+        userId: req.userId,
+      });
+      
+      res.json(provider);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/providers/me/profile", requireAuth, async (req: any, res) => {
+    try {
+      const provider = await storage.getProviderByUserId(req.userId);
+      if (!provider) {
+        return res.status(404).json({ error: "Provider profile not found" });
+      }
+      res.json(provider);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.patch("/api/providers/:id", requireAuth, async (req: any, res) => {
+    try {
+      const provider = await storage.getProvider(req.params.id);
+      if (!provider || provider.userId !== req.userId) {
+        return res.status(403).json({ error: "Forbidden" });
+      }
+
+      const updated = await storage.updateProvider(req.params.id, req.body);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Service routes
+  app.get("/api/providers/:providerId/services", async (req, res) => {
+    try {
+      const services = await storage.getServicesByProvider(req.params.providerId);
+      res.json(services);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/services", requireAuth, async (req: any, res) => {
+    try {
+      const data = insertServiceSchema.parse(req.body);
+      const provider = await storage.getProviderByUserId(req.userId);
+      
+      if (!provider) {
+        return res.status(403).json({ error: "Only providers can create services" });
+      }
+
+      const service = await storage.createService({
+        ...data,
+        providerId: provider.id,
+      });
+      
+      res.json(service);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.patch("/api/services/:id", requireAuth, async (req: any, res) => {
+    try {
+      const service = await storage.getService(req.params.id);
+      if (!service) {
+        return res.status(404).json({ error: "Service not found" });
+      }
+
+      const provider = await storage.getProvider(service.providerId);
+      if (!provider || provider.userId !== req.userId) {
+        return res.status(403).json({ error: "Forbidden" });
+      }
+
+      const updated = await storage.updateService(req.params.id, req.body);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.delete("/api/services/:id", requireAuth, async (req: any, res) => {
+    try {
+      const service = await storage.getService(req.params.id);
+      if (!service) {
+        return res.status(404).json({ error: "Service not found" });
+      }
+
+      const provider = await storage.getProvider(service.providerId);
+      if (!provider || provider.userId !== req.userId) {
+        return res.status(403).json({ error: "Forbidden" });
+      }
+
+      await storage.deleteService(req.params.id);
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Availability routes
+  app.get("/api/providers/:providerId/availability", async (req, res) => {
+    try {
+      const availability = await storage.getAvailabilityByProvider(req.params.providerId);
+      res.json(availability);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Booking routes
+  app.get("/api/bookings", requireAuth, async (req: any, res) => {
+    try {
+      const bookings = req.userRole === "provider"
+        ? await storage.getBookingsByProvider((await storage.getProviderByUserId(req.userId))!.id)
+        : await storage.getBookingsByClient(req.userId);
+      
+      res.json(bookings);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/bookings", requireAuth, async (req: any, res) => {
+    try {
+      const data = insertBookingSchema.parse(req.body);
+      const booking = await storage.createBooking({
+        ...data,
+        clientId: req.userId,
+      });
+      
+      res.json(booking);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.patch("/api/bookings/:id/status", requireAuth, async (req: any, res) => {
+    try {
+      const { status } = req.body;
+      const booking = await storage.getBooking(req.params.id);
+      
+      if (!booking) {
+        return res.status(404).json({ error: "Booking not found" });
+      }
+
+      const provider = await storage.getProvider(booking.providerId);
+      if (req.userRole !== "provider" || provider?.userId !== req.userId) {
+        return res.status(403).json({ error: "Forbidden" });
+      }
+
+      const updated = await storage.updateBookingStatus(req.params.id, status);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Review routes
+  app.get("/api/providers/:providerId/reviews", async (req, res) => {
+    try {
+      const reviews = await storage.getReviewsByProvider(req.params.providerId);
+      res.json(reviews);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/reviews", requireAuth, async (req: any, res) => {
+    try {
+      const data = insertReviewSchema.parse(req.body);
+      const review = await storage.createReview({
+        ...data,
+        clientId: req.userId,
+      });
+      
+      res.json(review);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Favorites routes
+  app.get("/api/favorites", requireAuth, async (req: any, res) => {
+    try {
+      const favorites = await storage.getFavoritesByUser(req.userId);
+      res.json(favorites);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/favorites", requireAuth, async (req: any, res) => {
+    try {
+      const data = insertFavoriteSchema.parse(req.body);
+      const favorite = await storage.createFavorite({
+        ...data,
+        userId: req.userId,
+      });
+      
+      res.json(favorite);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.delete("/api/favorites/:providerId", requireAuth, async (req: any, res) => {
+    try {
+      await storage.deleteFavorite(req.userId, req.params.providerId);
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/favorites/:providerId/check", requireAuth, async (req: any, res) => {
+    try {
+      const isFavorite = await storage.isFavorite(req.userId, req.params.providerId);
+      res.json({ isFavorite });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  // Chat routes
+  app.get("/api/conversations", requireAuth, async (req: any, res) => {
+    try {
+      const conversations = await storage.getConversationsByUser(req.userId);
+      res.json(conversations);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/conversations/:id/messages", requireAuth, async (req: any, res) => {
+    try {
+      const messages = await storage.getMessagesByConversation(req.params.id);
+      await storage.markMessagesAsRead(req.params.id, req.userId);
+      res.json(messages);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/conversations", requireAuth, async (req: any, res) => {
+    try {
+      const { providerId } = req.body;
+      const conversation = await storage.getOrCreateConversation(req.userId, providerId);
+      res.json(conversation);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/messages", requireAuth, async (req: any, res) => {
+    try {
+      const data = insertMessageSchema.parse(req.body);
+      const message = await storage.createMessage({
+        ...data,
+        senderId: req.userId,
+      });
+
+      // Send via WebSocket to recipient
+      const conversation = await storage.getConversation(data.conversationId);
+      if (conversation) {
+        const recipientId = conversation.clientId === req.userId 
+          ? conversation.providerId 
+          : conversation.clientId;
+        
+        const recipientWs = clients.get(recipientId);
+        if (recipientWs && recipientWs.readyState === WebSocket.OPEN) {
+          recipientWs.send(JSON.stringify({ type: "message", data: message }));
+        }
+      }
+      
+      res.json(message);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
 
   return httpServer;
 }
