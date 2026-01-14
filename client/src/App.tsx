@@ -47,15 +47,6 @@ import Settings from "@/pages/settings";
 import Legal from "@/pages/legal";
 import NotFound from "@/pages/not-found";
 
-import AdminLogin from "@/pages/admin/admin-login";
-import AdminDashboard from "@/pages/admin/admin-dashboard";
-import AdminUsers from "@/pages/admin/admin-users";
-import AdminProviders from "@/pages/admin/admin-providers";
-import AdminBookings from "@/pages/admin/admin-bookings";
-import AdminCategories from "@/pages/admin/admin-categories";
-import AdminReports from "@/pages/admin/admin-reports";
-import AdminPayments from "@/pages/admin/admin-payments";
-
 function Router() {
   return (
     <Switch>
@@ -100,15 +91,6 @@ function Router() {
       <Route path="/edit-profile" component={EditProfile} />
       <Route path="/settings" component={Settings} />
       <Route path="/legal" component={Legal} />
-      
-      <Route path="/admin/login" component={AdminLogin} />
-      <Route path="/admin/dashboard" component={AdminDashboard} />
-      <Route path="/admin/users" component={AdminUsers} />
-      <Route path="/admin/providers" component={AdminProviders} />
-      <Route path="/admin/bookings" component={AdminBookings} />
-      <Route path="/admin/categories" component={AdminCategories} />
-      <Route path="/admin/reports" component={AdminReports} />
-      <Route path="/admin/payments" component={AdminPayments} />
       
       <Route component={NotFound} />
     </Switch>
