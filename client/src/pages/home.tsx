@@ -1,6 +1,8 @@
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import BottomNav from "@/components/BottomNav";
 import { useProviders } from "@/hooks/useProviders";
+import { categoriesApi } from "@/lib/api";
 
 import catBeauty from "@assets/stock_images/makeup_beauty_cosmet_afe6516a.jpg";
 import catHair from "@assets/stock_images/hair_styling_hairdre_b2a3f2bd.jpg";
@@ -8,17 +10,37 @@ import catNails from "@assets/stock_images/nail_art_manicure_be_d05c6eef.jpg";
 import catSkincare from "@assets/stock_images/makeup_beauty_cosmet_2b7eb3ad.jpg";
 import catBridal from "@assets/stock_images/makeup_beauty_cosmet_0d9f8a32.jpg";
 
-const categories = [
-  { id: 1, name: "تجميل", image: catBeauty },
-  { id: 2, name: "شعر", image: catHair },
-  { id: 3, name: "أظافر", image: catNails },
-  { id: 4, name: "عناية", image: catSkincare },
-  { id: 5, name: "عرائس", image: catBridal },
+const defaultCategoryImages: Record<string, string> = {
+  "تجميل": catBeauty,
+  "شعر": catHair,
+  "أظافر": catNails,
+  "عناية": catSkincare,
+  "عرائس": catBridal,
+  "beauty": catBeauty,
+  "hair": catHair,
+  "nails": catNails,
+  "skincare": catSkincare,
+  "bridal": catBridal,
+};
+
+const fallbackCategories = [
+  { id: "1", nameAr: "تجميل", name: "beauty" },
+  { id: "2", nameAr: "شعر", name: "hair" },
+  { id: "3", nameAr: "أظافر", name: "nails" },
+  { id: "4", nameAr: "عناية", name: "skincare" },
+  { id: "5", nameAr: "عرائس", name: "bridal" },
 ];
 
 export default function Home() {
   const [, setLocation] = useLocation();
   const { data: providersData, isLoading } = useProviders();
+  
+  const { data: categoriesData } = useQuery({
+    queryKey: ["categories"],
+    queryFn: () => categoriesApi.list(),
+  });
+  
+  const categories = categoriesData && categoriesData.length > 0 ? categoriesData : fallbackCategories;
 
   return (
     <div className="app-container" data-testid="home-screen">
@@ -88,19 +110,23 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-3 gap-3">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setLocation(`/category/${cat.id}`)}
-                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden"
-                data-testid={`category-${cat.id}`}
-              >
-                <div className="w-14 h-14 rounded-xl overflow-hidden">
-                  <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
-                </div>
-                <span className="text-sm font-medium text-[#5D4E4E]">{cat.name}</span>
-              </button>
-            ))}
+            {categories.map((cat: any) => {
+              const displayName = cat.nameAr || cat.name;
+              const categoryImage = defaultCategoryImages[displayName] || defaultCategoryImages[cat.name] || catBeauty;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setLocation(`/category/${cat.name || cat.id}`)}
+                  className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                  data-testid={`category-${cat.id}`}
+                >
+                  <div className="w-14 h-14 rounded-xl overflow-hidden">
+                    <img src={categoryImage} alt={displayName} className="w-full h-full object-cover" />
+                  </div>
+                  <span className="text-sm font-medium text-[#5D4E4E]">{displayName}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

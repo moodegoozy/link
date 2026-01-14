@@ -220,3 +220,18 @@ export const stripe = {
       method: "POST",
     }),
 };
+
+// Categories - Connected to admin panel
+export const categoriesApi = {
+  list: () => fetchAPI("/categories"),
+};
+
+// Reports - Submit to admin panel
+export const reportsApi = {
+  create: (data: { type: string; subject: string; description: string; reportedId?: string; reportedProviderId?: string }) =>
+    fetchAPI("/reports", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+  list: () => fetchAPI("/reports"),
+};
