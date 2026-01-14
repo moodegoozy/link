@@ -40,6 +40,51 @@ export default function ProviderRegister() {
 
   const totalSteps = 7;
 
+  const isStepValid = (stepNum: number): boolean => {
+    switch (stepNum) {
+      case 1:
+        return formData.fullName.trim().length >= 3 && formData.phone.length >= 9;
+      case 2:
+        return formData.serviceType !== "" && formData.experience !== "";
+      case 3:
+        return formData.services.some(s => s.name.trim() !== "" && s.price.trim() !== "");
+      case 4:
+        return formData.city !== "";
+      case 5:
+        return formData.workingDays.length > 0;
+      case 6:
+        return true;
+      case 7:
+        return formData.agreedToTerms;
+      default:
+        return true;
+    }
+  };
+
+  const getStepErrors = (stepNum: number): string[] => {
+    const errors: string[] = [];
+    switch (stepNum) {
+      case 1:
+        if (formData.fullName.trim().length < 3) errors.push("الاسم الكامل مطلوب (3 أحرف على الأقل)");
+        if (formData.phone.length < 9) errors.push("رقم الجوال مطلوب (9 أرقام)");
+        break;
+      case 2:
+        if (!formData.serviceType) errors.push("نوع الخدمة مطلوب");
+        if (!formData.experience) errors.push("سنوات الخبرة مطلوبة");
+        break;
+      case 3:
+        if (!formData.services.some(s => s.name.trim() && s.price.trim())) errors.push("أضيفي خدمة واحدة على الأقل مع السعر");
+        break;
+      case 4:
+        if (!formData.city) errors.push("المدينة مطلوبة");
+        break;
+      case 5:
+        if (formData.workingDays.length === 0) errors.push("اختاري أيام العمل");
+        break;
+    }
+    return errors;
+  };
+
   const updateField = (field: string, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
@@ -692,10 +737,21 @@ export default function ProviderRegister() {
         </div>
 
         <div className="p-4 border-t border-[#E8DDD4]">
+          {!isStepValid(step) && getStepErrors(step).length > 0 && (
+            <div className="mb-3 p-3 bg-red-50 rounded-xl border border-red-200">
+              <p className="text-sm text-red-600 font-medium mb-1">يرجى إكمال الحقول المطلوبة:</p>
+              <ul className="text-xs text-red-500 space-y-1">
+                {getStepErrors(step).map((err, i) => (
+                  <li key={i}>• {err}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {step < totalSteps ? (
             <button
               onClick={nextStep}
-              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg"
+              disabled={!isStepValid(step)}
+              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
               data-testid="button-next"
             >
               التالي
@@ -704,7 +760,7 @@ export default function ProviderRegister() {
             <button
               onClick={handleSubmit}
               disabled={!formData.agreedToTerms}
-              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50"
+              className="w-full py-4 rounded-2xl bg-gradient-to-l from-[#E8B4B8] to-[#D4979C] text-white font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
               data-testid="button-submit"
             >
               إرسال الطلب
